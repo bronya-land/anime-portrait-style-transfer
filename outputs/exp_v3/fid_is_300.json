@@ -1,0 +1,60 @@
+{
+  "n_ref": 301,
+  "rows": [
+    {
+      "model": "AnimeGANv3（INT8 量化）",
+      "algo": "DTGAN 前馈生成器 + INT8 per-channel QDQ，单次前向",
+      "size_mb": 1.82,
+      "speed": "350 ms（CPU）",
+      "steps": 1,
+      "n": 300,
+      "fid": 134.73,
+      "is_mean": 1.04,
+      "is_std": 0.0
+    },
+    {
+      "model": "AnimeGANv3（fp32）",
+      "algo": "同结构未量化（量化对照）",
+      "size_mb": 6.65,
+      "speed": "390 ms（CPU）",
+      "steps": 1,
+      "n": 300,
+      "fid": 136.64,
+      "is_mean": 1.04,
+      "is_std": 0.0
+    },
+    {
+      "model": "AnimeGANv2（hayao）",
+      "algo": "更浅编解码 + 倒残差，普通 InstanceNorm，单次前向",
+      "size_mb": 8.25,
+      "speed": "218 ms（CPU）",
+      "steps": 1,
+      "n": 300,
+      "fid": 140.68,
+      "is_mean": 1.04,
+      "is_std": 0.0
+    },
+    {
+      "model": "AnimeGANv3 PortraitSketch",
+      "algo": "同族小号（1.04M）线稿分支，单次前向",
+      "size_mb": 4.04,
+      "speed": "1230 ms（CPU）",
+      "steps": 1,
+      "n": 300,
+      "fid": 301.82,
+      "is_mean": 1.04,
+      "is_std": 0.0
+    },
+    {
+      "model": "SD1.5 + IP-Adapter（扩散）",
+      "algo": "潜空间扩散，25 步去噪 + CLIP 图像条件",
+      "size_mb": 2230.0,
+      "speed": "3.4 s（GPU 热跑）",
+      "steps": 25,
+      "n": 300,
+      "fid": 147.47,
+      "is_mean": 1.04,
+      "is_std": 0.0
+    }
+  ]
+}

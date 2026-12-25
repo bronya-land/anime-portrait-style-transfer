@@ -1,0 +1,472 @@
+{
+  "probes": [
+    "inv_out",
+    "generator/base/LeakyRelu",
+    "generator/base/Conv_3/Conv2D",
+    "generator/base/Conv_9/Conv2D",
+    "generator/base/LeakyRelu_27",
+    "generator/main/Conv_2/Conv2D",
+    "generator/main/Conv_5/Conv2D",
+    "generator/main/Conv_8/Conv2D",
+    "generator/main/out_layer",
+    "output"
+  ],
+  "images": [
+    {
+      "image": "big_1279x1705.jpg",
+      "inv_out": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.399,
+        "std": 0.541,
+        "near_zero_frac": 0.0
+      },
+      "generator/base/LeakyRelu": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -2.499,
+        "max": 12.414,
+        "mean": 0.285,
+        "std": 0.498,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/Conv_3/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -15.11,
+        "max": 12.854,
+        "mean": -0.024,
+        "std": 0.755,
+        "near_zero_frac": 0.001
+      },
+      "generator/base/Conv_9/Conv2D": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -4.294,
+        "max": 3.858,
+        "mean": -0.085,
+        "std": 0.461,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/LeakyRelu_27": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -0.512,
+        "max": 5.723,
+        "mean": 0.14,
+        "std": 0.259,
+        "near_zero_frac": 0.009
+      },
+      "generator/main/Conv_2/Conv2D": {
+        "shape": [
+          1,
+          128,
+          128,
+          128
+        ],
+        "min": -11.05,
+        "max": 28.006,
+        "mean": -0.32,
+        "std": 0.878,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_5/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -17.099,
+        "max": 31.66,
+        "mean": -0.144,
+        "std": 0.904,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_8/Conv2D": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -30.447,
+        "max": 8.803,
+        "mean": -0.144,
+        "std": 1.479,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/out_layer": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -0.996,
+        "max": 0.989,
+        "mean": -0.444,
+        "std": 0.523,
+        "near_zero_frac": 0.0
+      },
+      "output": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": 0.469,
+        "max": 253.543,
+        "mean": 70.923,
+        "std": 66.707,
+        "near_zero_frac": 0.0
+      },
+      "color": {
+        "rgb_mean_out": [
+          112.7,
+          69.6,
+          30.5
+        ],
+        "rgb_mean_in": [
+          113.0,
+          68.4,
+          48.6
+        ],
+        "channel_gain_RGB": [
+          1.0,
+          1.02,
+          0.63
+        ],
+        "saturation_out": 199.7,
+        "saturation_in": 167.9
+      }
+    },
+    {
+      "image": "eval_sq_0.jpg",
+      "inv_out": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.526,
+        "std": 0.447,
+        "near_zero_frac": 0.0
+      },
+      "generator/base/LeakyRelu": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -2.047,
+        "max": 9.285,
+        "mean": 0.289,
+        "std": 0.471,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/Conv_3/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -12.063,
+        "max": 8.563,
+        "mean": 0.005,
+        "std": 0.641,
+        "near_zero_frac": 0.001
+      },
+      "generator/base/Conv_9/Conv2D": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -3.818,
+        "max": 2.897,
+        "mean": -0.108,
+        "std": 0.426,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/LeakyRelu_27": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -0.619,
+        "max": 5.851,
+        "mean": 0.142,
+        "std": 0.235,
+        "near_zero_frac": 0.01
+      },
+      "generator/main/Conv_2/Conv2D": {
+        "shape": [
+          1,
+          128,
+          128,
+          128
+        ],
+        "min": -12.225,
+        "max": 38.776,
+        "mean": -0.306,
+        "std": 0.771,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_5/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -22.086,
+        "max": 41.905,
+        "mean": -0.11,
+        "std": 0.807,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_8/Conv2D": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -40.649,
+        "max": 10.37,
+        "mean": -0.074,
+        "std": 1.377,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/out_layer": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -0.996,
+        "max": 0.947,
+        "mean": -0.475,
+        "std": 0.476,
+        "near_zero_frac": 0.0
+      },
+      "output": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": 0.547,
+        "max": 248.24,
+        "mean": 66.908,
+        "std": 60.715,
+        "near_zero_frac": 0.0
+      },
+      "color": {
+        "rgb_mean_out": [
+          108.5,
+          64.8,
+          27.4
+        ],
+        "rgb_mean_in": [
+          89.4,
+          53.1,
+          38.9
+        ],
+        "channel_gain_RGB": [
+          1.21,
+          1.22,
+          0.71
+        ],
+        "saturation_out": 198.7,
+        "saturation_in": 165.2
+      }
+    },
+    {
+      "image": "eval_sq_1.jpg",
+      "inv_out": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -1.0,
+        "max": 1.0,
+        "mean": 0.047,
+        "std": 0.735,
+        "near_zero_frac": 0.0
+      },
+      "generator/base/LeakyRelu": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -1.94,
+        "max": 9.081,
+        "mean": 0.323,
+        "std": 0.579,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/Conv_3/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -12.572,
+        "max": 11.198,
+        "mean": -0.006,
+        "std": 0.714,
+        "near_zero_frac": 0.001
+      },
+      "generator/base/Conv_9/Conv2D": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -3.009,
+        "max": 3.11,
+        "mean": -0.092,
+        "std": 0.476,
+        "near_zero_frac": 0.002
+      },
+      "generator/base/LeakyRelu_27": {
+        "shape": [
+          1,
+          128,
+          64,
+          64
+        ],
+        "min": -0.569,
+        "max": 5.394,
+        "mean": 0.136,
+        "std": 0.246,
+        "near_zero_frac": 0.009
+      },
+      "generator/main/Conv_2/Conv2D": {
+        "shape": [
+          1,
+          128,
+          128,
+          128
+        ],
+        "min": -9.578,
+        "max": 20.29,
+        "mean": -0.296,
+        "std": 0.808,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_5/Conv2D": {
+        "shape": [
+          1,
+          64,
+          256,
+          256
+        ],
+        "min": -11.948,
+        "max": 23.306,
+        "mean": -0.156,
+        "std": 0.875,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/Conv_8/Conv2D": {
+        "shape": [
+          1,
+          32,
+          512,
+          512
+        ],
+        "min": -23.51,
+        "max": 7.749,
+        "mean": -0.075,
+        "std": 1.376,
+        "near_zero_frac": 0.001
+      },
+      "generator/main/out_layer": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": -0.987,
+        "max": 0.974,
+        "mean": -0.044,
+        "std": 0.551,
+        "near_zero_frac": 0.0
+      },
+      "output": {
+        "shape": [
+          1,
+          3,
+          512,
+          512
+        ],
+        "min": 1.705,
+        "max": 251.623,
+        "mean": 121.923,
+        "std": 70.272,
+        "near_zero_frac": 0.0
+      },
+      "color": {
+        "rgb_mean_out": [
+          142.0,
+          129.1,
+          94.7
+        ],
+        "rgb_mean_in": [
+          147.5,
+          130.6,
+          122.3
+        ],
+        "channel_gain_RGB": [
+          0.96,
+          0.99,
+          0.77
+        ],
+        "saturation_out": 118.7,
+        "saturation_in": 62.4
+      }
+    }
+  ]
+}

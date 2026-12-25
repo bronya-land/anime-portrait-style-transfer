@@ -1,0 +1,42 @@
+{
+  "info": {
+    "pad_moved": 26,
+    "slice_moved": 9,
+    "upsample_to_resize": 3,
+    "ops_in_graph": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reshape",
+      "Shape",
+      "Slice",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze",
+      "Upsample"
+    ],
+    "saved": "AnimeCharacter_opset11_manual.onnx",
+    "checker": "ok",
+    "shape_inference": "ok"
+  },
+  "psnr": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "maxdiff": 0,
+  "latency_before_ms": 427.3,
+  "latency_after_ms": 427.2,
+  "ok": true
+}

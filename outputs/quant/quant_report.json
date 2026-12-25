@@ -1,0 +1,76 @@
+{
+  "source": "AnimeCharacter_opset11_manual.onnx",
+  "size": 512,
+  "images": [
+    "big_1279x1705.jpg",
+    "eval_sq_0.jpg",
+    "eval_sq_1.jpg",
+    "eval_tall_360x640.jpg",
+    "eval_wide_640x360.jpg",
+    "face1.jpg"
+  ],
+  "rows": [
+    {
+      "variant": "fp32",
+      "file": "AnimeCharacter_opset11_manual.onnx",
+      "size_mb": 6.66,
+      "status": "ok",
+      "latency_ms": 429.0,
+      "speedup_vs_fp32": 0.87,
+      "psnr_db": null,
+      "ssim": 1.0,
+      "delta_e_mean": 0.0,
+      "delta_e_max": 0.0,
+      "max_pixel_diff": 0
+    },
+    {
+      "variant": "dynamic_int8",
+      "file": "AnimeCharacter_dynamic_int8.onnx",
+      "size_mb": 1.76,
+      "status": "ok",
+      "latency_ms": 993.9,
+      "speedup_vs_fp32": 0.37,
+      "psnr_db": 38.01,
+      "ssim": 0.9754,
+      "delta_e_mean": 1.304,
+      "delta_e_max": 1.48,
+      "max_pixel_diff": 62
+    },
+    {
+      "variant": "static_int8_conv",
+      "file": "AnimeCharacter_static_int8_conv.onnx",
+      "size_mb": 1.79,
+      "status": "ok",
+      "latency_ms": 364.2,
+      "speedup_vs_fp32": 1.02,
+      "psnr_db": 24.91,
+      "ssim": 0.8866,
+      "delta_e_mean": 5.659,
+      "delta_e_max": 15.661,
+      "max_pixel_diff": 138
+    },
+    {
+      "variant": "static_int8_all",
+      "file": "AnimeCharacter_static_int8_all.onnx",
+      "size_mb": 1.82,
+      "status": "run_failed"
+    }
+  ],
+  "profile_ms_by_branch": {
+    "Mul": 8.99,
+    "Add": 10.54,
+    "Pad": 71.64,
+    "Conv": 254.13,
+    "ReorderOutput": 40.84,
+    "ReorderInput": 33.51,
+    "LeakyRelu": 3.83,
+    "Resize": 1.69,
+    "Upsample": 6.24,
+    "GlobalAveragePool": 4.21,
+    "Sub": 5.92,
+    "Sqrt": 0.05,
+    "Reshape": 0.05,
+    "Transpose": 0.04,
+    "Div": 2.64
+  }
+}

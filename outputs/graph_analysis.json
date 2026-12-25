@@ -1,0 +1,18 @@
+{
+  "model": "AnimeCharacter.onnx",
+  "size": 512,
+  "total_params": 1734100,
+  "nodes": 206,
+  "live_nodes": 206,
+  "dead_nodes": 0,
+  "tanh_nodes": [
+    "generator/main/out_layer"
+  ],
+  "gmacs": 12.211,
+  "macs_by_op": {
+    "Mul": 0.0016,
+    "Add": 0.0039,
+    "Conv": 12.2054,
+    "Div": 0.0
+  }
+}

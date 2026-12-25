@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "stage": "A0_original",
+      "file": "AnimeCharacter.onnx",
+      "nodes": 206,
+      "pads": 39,
+      "opset": [
+        "ai.onnx:9",
+        "ai.onnx.ml:2"
+      ],
+      "size_mb": 6.65,
+      "latency_ms": 421.8,
+      "psnr_vs_original": "inf",
+      "max_pixel_diff": 0
+    },
+    {
+      "stage": "A1_noop_pad_removed",
+      "file": "AnimeCharacter_nopad.onnx",
+      "nodes": 193,
+      "pads": 26,
+      "opset": [
+        "ai.onnx:9",
+        "ai.onnx.ml:2"
+      ],
+      "size_mb": 6.65,
+      "latency_ms": 408.2,
+      "psnr_vs_original": "inf",
+      "max_pixel_diff": 0
+    },
+    {
+      "stage": "B1_opset11",
+      "file": "AnimeCharacter_opset11.onnx",
+      "nodes": 223,
+      "pads": 26,
+      "opset": [
+        "ai.onnx:11",
+        "ai.onnx.ml:2"
+      ],
+      "size_mb": 6.66,
+      "latency_ms": 410.3,
+      "psnr_vs_original": 27.95,
+      "max_pixel_diff": 187
+    }
+  ],
+  "removed_noop_pads": 13
+}

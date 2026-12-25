@@ -1,0 +1,135 @@
+{
+  "images": [
+    "celeba_0000",
+    "celeba_0001",
+    "celeba_0002",
+    "celeba_0003",
+    "celeba_0004",
+    "celeba_0005"
+  ],
+  "meta": {
+    "m3_f5（基准）": {
+      "核心算法": "AnimeGANv3/DTGAN · INT8 QDQ",
+      "体积MB": 1.82,
+      "参数量": 1731783,
+      "GMACs@512": 43.57,
+      "输入": "NCHW 512²",
+      "前向次数": 1,
+      "后端": "CPU"
+    },
+    "AnimeGANv3 fp32": {
+      "核心算法": "AnimeGANv3/DTGAN · fp32（量化对照）",
+      "体积MB": 6.65,
+      "参数量": 1731783,
+      "GMACs@512": 43.57,
+      "输入": "NCHW 512²",
+      "前向次数": 1,
+      "后端": "CPU"
+    },
+    "AnimeGANv2-hayao": {
+      "核心算法": "AnimeGANv2 · 浅编解码+倒残差",
+      "体积MB": 8.25,
+      "参数量": 2141761,
+      "GMACs@512": "动态形状(—)",
+      "输入": "NHWC 256²",
+      "前向次数": 1,
+      "后端": "CPU"
+    },
+    "PortraitSketch-25": {
+      "核心算法": "AnimeGANv3 小号 · 线稿风 1.04M",
+      "体积MB": 4.04,
+      "参数量": 1043905,
+      "GMACs@512": "动态形状(—)",
+      "输入": "NHWC 512²",
+      "前向次数": 1,
+      "后端": "CPU"
+    },
+    "SD1.5+IP-Adapter(扩散)": {
+      "核心算法": "Latent Diffusion + CLIP 图像条件（IP-Adapter 交叉注意力）",
+      "体积MB": 2279.1,
+      "参数量": 1115322874,
+      "GMACs@512": "≈ 数十 T（25 步 × UNet 前向，不可与单次前向同尺度比）",
+      "输入": "文本提示 + 参考人脸(CLIP ViT)",
+      "前向次数": "25 步 UNet + 编解码",
+      "后端": "GPU(RTX 4050)"
+    }
+  },
+  "rows": [
+    {
+      "model": "m3_f5（基准）",
+      "tone_delta_e": 12.39,
+      "delta_e_full": 12.8,
+      "edge_corr": 0.7534,
+      "ssim_y_vs_photo": 0.6753,
+      "sharpness": 18.9,
+      "saturation": 33.86,
+      "size_mb": 1.82,
+      "params": 1731783,
+      "macs_g": 43.57,
+      "latency_ms": 350.1,
+      "hardware": "CPU",
+      "forward_passes": 1
+    },
+    {
+      "model": "AnimeGANv3 fp32",
+      "tone_delta_e": 12.08,
+      "delta_e_full": 12.46,
+      "edge_corr": 0.7614,
+      "ssim_y_vs_photo": 0.7031,
+      "sharpness": 16.43,
+      "saturation": 33.01,
+      "size_mb": 6.65,
+      "params": 1731783,
+      "macs_g": 43.57,
+      "latency_ms": 389.0,
+      "hardware": "CPU",
+      "forward_passes": 1
+    },
+    {
+      "model": "AnimeGANv2-hayao",
+      "tone_delta_e": 10.68,
+      "delta_e_full": 11.0,
+      "edge_corr": 0.8044,
+      "ssim_y_vs_photo": 0.7313,
+      "sharpness": 23.89,
+      "saturation": 11.05,
+      "size_mb": 8.25,
+      "params": 2141761,
+      "macs_g": null,
+      "latency_ms": 217.6,
+      "hardware": "CPU",
+      "forward_passes": 1
+    },
+    {
+      "model": "PortraitSketch-25",
+      "tone_delta_e": 31.71,
+      "delta_e_full": 34.06,
+      "edge_corr": 0.4343,
+      "ssim_y_vs_photo": 0.3875,
+      "sharpness": 106.26,
+      "saturation": 0.48,
+      "size_mb": 4.04,
+      "params": 1043905,
+      "macs_g": null,
+      "latency_ms": 1226.1,
+      "hardware": "CPU",
+      "forward_passes": 1
+    },
+    {
+      "model": "SD1.5+IP-Adapter(扩散)",
+      "tone_delta_e": 6.01,
+      "delta_e_full": 6.81,
+      "edge_corr": 0.4749,
+      "ssim_y_vs_photo": 0.6464,
+      "sharpness": 19.39,
+      "saturation": 15.83,
+      "size_mb": 2230.0,
+      "params": 1115322874,
+      "macs_g": null,
+      "latency_ms": null,
+      "hardware": "GPU(RTX 4050)",
+      "peak_vram_gb": null,
+      "forward_passes": 25
+    }
+  ]
+}

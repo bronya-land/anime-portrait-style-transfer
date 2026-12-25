@@ -1,0 +1,412 @@
+  0 Mul              inv_mul                            -> inv_mul                          {}
+        in: input, inv_a | shapes: [1, 3, 512, 512]
+  1 Add              inv_add                            -> inv_out                          {}
+        in: inv_mul, inv_b | shapes: [1, 3, 512, 512]
+  2 Transpose        nchw_to_nhwc                       -> nchw_in_transpose                {'perm': [0, 2, 3, 1]}
+        in: inv_out | shapes: [1, 512, 512, 3]
+  3 Pad              generator/base/MirrorPad           -> generator/base/MirrorPad:0       {'mode': 'reflect', 'pads': [0, 2, 2, 0, 0, 2, 2, 0]}
+        in: nchw_in_transpose | shapes: [1, 516, 516, 3]
+  4 Transpose        generator/base/Conv/Conv2D__6      -> generator/base/Conv/Conv2D__6:0  {'perm': [0, 3, 1, 2]}
+        in: generator/base/MirrorPad:0 | shapes: [1, 3, 516, 516]
+  5 Conv             generator/base/Conv/Conv2D         -> generator/base/BatchNorm/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [5, 5], 'group': 1}
+        in: generator/base/Conv/Conv2D__6:0, generator/base/Conv/Conv2D_weights_fused_bn, generator/base/Conv/Conv2D_bias_fused_bn | shapes: [1, 32, 512, 512]
+  6 LeakyRelu        generator/base/LeakyRelu           -> generator/base/LeakyRelu:0       {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm/FusedBatchNormV3:0 | shapes: [1, 32, 512, 512]
+  7 Pad              generator/base/MirrorPad_1         -> generator/base/MirrorPad_1:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu:0 | shapes: [1, 32, 513, 513]
+  8 Conv             generator/base/Conv_1/Conv2D       -> generator/base/BatchNorm_1/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [2, 2], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_1:0, generator/base/Conv_1/Conv2D_weights_fused_bn, generator/base/Conv_1/Conv2D_bias_fused_bn | shapes: [1, 32, 256, 256]
+  9 LeakyRelu        generator/base/LeakyRelu_1         -> generator/base/LeakyRelu_1:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_1/FusedBatchNormV3:0 | shapes: [1, 32, 256, 256]
+ 10 Pad              generator/base/MirrorPad_2         -> generator/base/MirrorPad_2:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_1:0 | shapes: [1, 32, 258, 258]
+ 11 Conv             generator/base/Conv_2/Conv2D       -> generator/base/BatchNorm_2/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_2:0, generator/base/Conv_2/Conv2D_weights_fused_bn, generator/base/Conv_2/Conv2D_bias_fused_bn | shapes: [1, 64, 256, 256]
+ 12 LeakyRelu        generator/base/LeakyRelu_2         -> generator/base/LeakyRelu_2:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_2/FusedBatchNormV3:0 | shapes: [1, 64, 256, 256]
+ 13 Pad              generator/base/MirrorPad_3         -> generator/base/MirrorPad_3:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_2:0 | shapes: [1, 64, 258, 258]
+ 14 Conv             generator/base/Conv_3/Conv2D       -> generator/base/BatchNorm_3/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_3:0, generator/base/Conv_3/Conv2D_weights_fused_bn, generator/base/Conv_3/Conv2D_bias_fused_bn | shapes: [1, 64, 256, 256]
+ 15 LeakyRelu        generator/base/LeakyRelu_3         -> generator/base/LeakyRelu_3:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_3/FusedBatchNormV3:0 | shapes: [1, 64, 256, 256]
+ 16 Pad              generator/base/MirrorPad_4         -> generator/base/MirrorPad_4:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_3:0 | shapes: [1, 64, 257, 257]
+ 17 Conv             generator/base/Conv_4/Conv2D       -> generator/base/BatchNorm_4/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [2, 2], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_4:0, generator/base/Conv_4/Conv2D_weights_fused_bn, generator/base/Conv_4/Conv2D_bias_fused_bn | shapes: [1, 64, 128, 128]
+ 18 LeakyRelu        generator/base/LeakyRelu_4         -> generator/base/LeakyRelu_4:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_4/FusedBatchNormV3:0 | shapes: [1, 64, 128, 128]
+ 19 Pad              generator/base/MirrorPad_5         -> generator/base/MirrorPad_5:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_4:0 | shapes: [1, 64, 130, 130]
+ 20 Conv             generator/base/Conv_5/Conv2D       -> generator/base/BatchNorm_5/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_5:0, generator/base/Conv_5/Conv2D_weights_fused_bn, generator/base/Conv_5/Conv2D_bias_fused_bn | shapes: [1, 128, 128, 128]
+ 21 LeakyRelu        generator/base/LeakyRelu_5         -> generator/base/LeakyRelu_5:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_5/FusedBatchNormV3:0 | shapes: [1, 128, 128, 128]
+ 22 Pad              generator/base/MirrorPad_6         -> generator/base/MirrorPad_6:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_5:0 | shapes: [1, 128, 130, 130]
+ 23 Conv             generator/base/Conv_6/Conv2D       -> generator/base/BatchNorm_6/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_6:0, generator/base/Conv_6/Conv2D_weights_fused_bn, generator/base/Conv_6/Conv2D_bias_fused_bn | shapes: [1, 128, 128, 128]
+ 24 LeakyRelu        generator/base/LeakyRelu_6         -> generator/base/LeakyRelu_6:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_6/FusedBatchNormV3:0 | shapes: [1, 128, 128, 128]
+ 25 Pad              generator/base/MirrorPad_7         -> generator/base/MirrorPad_7:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_6:0 | shapes: [1, 128, 129, 129]
+ 26 Conv             generator/base/Conv_7/Conv2D       -> generator/base/BatchNorm_7/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [2, 2], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_7:0, generator/base/Conv_7/Conv2D_weights_fused_bn, generator/base/Conv_7/Conv2D_bias_fused_bn | shapes: [1, 128, 64, 64]
+ 27 LeakyRelu        generator/base/LeakyRelu_7         -> generator/base/LeakyRelu_7:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_7/FusedBatchNormV3:0 | shapes: [1, 128, 64, 64]
+ 28 Pad              generator/base/MirrorPad_8         -> generator/base/MirrorPad_8:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_7:0 | shapes: [1, 128, 66, 66]
+ 29 Conv             generator/base/Conv_8/Conv2D       -> generator/base/BatchNorm_8/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_8:0, generator/base/Conv_8/Conv2D_weights_fused_bn, generator/base/Conv_8/Conv2D_bias_fused_bn | shapes: [1, 128, 64, 64]
+ 30 LeakyRelu        generator/base/LeakyRelu_8         -> generator/base/LeakyRelu_8:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_8/FusedBatchNormV3:0 | shapes: [1, 128, 64, 64]
+ 31 Pad              generator/base/MirrorPad_9         -> generator/base/MirrorPad_9:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_8:0 | shapes: [1, 128, 66, 66]
+ 32 Conv             generator/base/Conv_9/Conv2D       -> generator/base/BatchNorm_9/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_9:0, generator/base/Conv_9/Conv2D_weights_fused_bn, generator/base/Conv_9/Conv2D_bias_fused_bn | shapes: [1, 128, 64, 64]
+ 33 LeakyRelu        generator/base/LeakyRelu_9         -> generator/base/LeakyRelu_9:0     {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_9/FusedBatchNormV3:0 | shapes: [1, 128, 64, 64]
+ 34 Pad              generator/base/MirrorPad_10        -> generator/base/MirrorPad_10:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_9:0 | shapes: [1, 128, 64, 64]
+ 35 Conv             generator/base/Conv_10/Conv2D      -> generator/base/BatchNorm_10/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_10:0, generator/base/Conv_10/Conv2D_weights_fused_bn, generator/base/Conv_10/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 36 LeakyRelu        generator/base/LeakyRelu_10        -> generator/base/LeakyRelu_10:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_10/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 37 Pad              generator/base/MirrorPad_11        -> generator/base/MirrorPad_11:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_10:0 | shapes: [1, 64, 66, 66]
+ 38 Conv             generator/base/Conv_11/Conv2D      -> generator/base/BatchNorm_11/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_11:0, generator/base/Conv_11/Conv2D_weights_fused_bn, generator/base/Conv_11/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 39 LeakyRelu        generator/base/LeakyRelu_11        -> generator/base/LeakyRelu_11:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_11/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 40 Pad              generator/base/MirrorPad_12        -> generator/base/MirrorPad_12:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_11:0 | shapes: [1, 64, 64, 64]
+ 41 Conv             generator/base/Conv_12/Conv2D      -> generator/base/Conv_12/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_12:0, generator/base/Conv_12/weights/read:0 | shapes: [1, 128, 64, 64]
+ 42 Add              generator/base/add                 -> generator/base/add:0             {}
+        in: generator/base/Conv_12/Conv2D:0, generator/base/LeakyRelu_9:0 | shapes: [1, 128, 64, 64]
+ 43 LeakyRelu        generator/base/LeakyRelu_12        -> generator/base/LeakyRelu_12:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add:0 | shapes: [1, 128, 64, 64]
+ 44 Pad              generator/base/MirrorPad_13        -> generator/base/MirrorPad_13:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_12:0 | shapes: [1, 128, 64, 64]
+ 45 Conv             generator/base/Conv_13/Conv2D      -> generator/base/BatchNorm_12/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_13:0, generator/base/Conv_13/Conv2D_weights_fused_bn, generator/base/Conv_13/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 46 LeakyRelu        generator/base/LeakyRelu_13        -> generator/base/LeakyRelu_13:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_12/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 47 Pad              generator/base/MirrorPad_14        -> generator/base/MirrorPad_14:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_13:0 | shapes: [1, 64, 66, 66]
+ 48 Conv             generator/base/Conv_14/Conv2D      -> generator/base/BatchNorm_13/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_14:0, generator/base/Conv_14/Conv2D_weights_fused_bn, generator/base/Conv_14/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 49 LeakyRelu        generator/base/LeakyRelu_14        -> generator/base/LeakyRelu_14:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_13/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 50 Pad              generator/base/MirrorPad_15        -> generator/base/MirrorPad_15:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_14:0 | shapes: [1, 64, 64, 64]
+ 51 Conv             generator/base/Conv_15/Conv2D      -> generator/base/Conv_15/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_15:0, generator/base/Conv_15/weights/read:0 | shapes: [1, 128, 64, 64]
+ 52 Add              generator/base/add_1               -> generator/base/add_1:0           {}
+        in: generator/base/Conv_15/Conv2D:0, generator/base/LeakyRelu_12:0 | shapes: [1, 128, 64, 64]
+ 53 LeakyRelu        generator/base/LeakyRelu_15        -> generator/base/LeakyRelu_15:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add_1:0 | shapes: [1, 128, 64, 64]
+ 54 Pad              generator/base/MirrorPad_16        -> generator/base/MirrorPad_16:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_15:0 | shapes: [1, 128, 64, 64]
+ 55 Conv             generator/base/Conv_16/Conv2D      -> generator/base/BatchNorm_14/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_16:0, generator/base/Conv_16/Conv2D_weights_fused_bn, generator/base/Conv_16/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 56 LeakyRelu        generator/base/LeakyRelu_16        -> generator/base/LeakyRelu_16:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_14/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 57 Pad              generator/base/MirrorPad_17        -> generator/base/MirrorPad_17:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_16:0 | shapes: [1, 64, 66, 66]
+ 58 Conv             generator/base/Conv_17/Conv2D      -> generator/base/BatchNorm_15/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_17:0, generator/base/Conv_17/Conv2D_weights_fused_bn, generator/base/Conv_17/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 59 LeakyRelu        generator/base/LeakyRelu_17        -> generator/base/LeakyRelu_17:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_15/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 60 Pad              generator/base/MirrorPad_18        -> generator/base/MirrorPad_18:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_17:0 | shapes: [1, 64, 64, 64]
+ 61 Conv             generator/base/Conv_18/Conv2D      -> generator/base/Conv_18/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_18:0, generator/base/Conv_18/weights/read:0 | shapes: [1, 128, 64, 64]
+ 62 Add              generator/base/add_2               -> generator/base/add_2:0           {}
+        in: generator/base/Conv_18/Conv2D:0, generator/base/LeakyRelu_15:0 | shapes: [1, 128, 64, 64]
+ 63 LeakyRelu        generator/base/LeakyRelu_18        -> generator/base/LeakyRelu_18:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add_2:0 | shapes: [1, 128, 64, 64]
+ 64 Pad              generator/base/MirrorPad_19        -> generator/base/MirrorPad_19:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_18:0 | shapes: [1, 128, 64, 64]
+ 65 Conv             generator/base/Conv_19/Conv2D      -> generator/base/BatchNorm_16/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_19:0, generator/base/Conv_19/Conv2D_weights_fused_bn, generator/base/Conv_19/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 66 LeakyRelu        generator/base/LeakyRelu_19        -> generator/base/LeakyRelu_19:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_16/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 67 Pad              generator/base/MirrorPad_20        -> generator/base/MirrorPad_20:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_19:0 | shapes: [1, 64, 66, 66]
+ 68 Conv             generator/base/Conv_20/Conv2D      -> generator/base/BatchNorm_17/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_20:0, generator/base/Conv_20/Conv2D_weights_fused_bn, generator/base/Conv_20/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 69 LeakyRelu        generator/base/LeakyRelu_20        -> generator/base/LeakyRelu_20:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_17/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 70 Pad              generator/base/MirrorPad_21        -> generator/base/MirrorPad_21:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_20:0 | shapes: [1, 64, 64, 64]
+ 71 Conv             generator/base/Conv_21/Conv2D      -> generator/base/Conv_21/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_21:0, generator/base/Conv_21/weights/read:0 | shapes: [1, 128, 64, 64]
+ 72 Add              generator/base/add_3               -> generator/base/add_3:0           {}
+        in: generator/base/Conv_21/Conv2D:0, generator/base/LeakyRelu_18:0 | shapes: [1, 128, 64, 64]
+ 73 LeakyRelu        generator/base/LeakyRelu_21        -> generator/base/LeakyRelu_21:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add_3:0 | shapes: [1, 128, 64, 64]
+ 74 Pad              generator/base/MirrorPad_22        -> generator/base/MirrorPad_22:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_21:0 | shapes: [1, 128, 64, 64]
+ 75 Conv             generator/base/Conv_22/Conv2D      -> generator/base/BatchNorm_18/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_22:0, generator/base/Conv_22/Conv2D_weights_fused_bn, generator/base/Conv_22/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 76 LeakyRelu        generator/base/LeakyRelu_22        -> generator/base/LeakyRelu_22:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_18/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 77 Pad              generator/base/MirrorPad_23        -> generator/base/MirrorPad_23:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_22:0 | shapes: [1, 64, 66, 66]
+ 78 Conv             generator/base/Conv_23/Conv2D      -> generator/base/BatchNorm_19/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_23:0, generator/base/Conv_23/Conv2D_weights_fused_bn, generator/base/Conv_23/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 79 LeakyRelu        generator/base/LeakyRelu_23        -> generator/base/LeakyRelu_23:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_19/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 80 Pad              generator/base/MirrorPad_24        -> generator/base/MirrorPad_24:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_23:0 | shapes: [1, 64, 64, 64]
+ 81 Conv             generator/base/Conv_24/Conv2D      -> generator/base/Conv_24/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_24:0, generator/base/Conv_24/weights/read:0 | shapes: [1, 128, 64, 64]
+ 82 Add              generator/base/add_4               -> generator/base/add_4:0           {}
+        in: generator/base/Conv_24/Conv2D:0, generator/base/LeakyRelu_21:0 | shapes: [1, 128, 64, 64]
+ 83 LeakyRelu        generator/base/LeakyRelu_24        -> generator/base/LeakyRelu_24:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add_4:0 | shapes: [1, 128, 64, 64]
+ 84 Pad              generator/base/MirrorPad_25        -> generator/base/MirrorPad_25:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_24:0 | shapes: [1, 128, 64, 64]
+ 85 Conv             generator/base/Conv_25/Conv2D      -> generator/base/BatchNorm_20/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_25:0, generator/base/Conv_25/Conv2D_weights_fused_bn, generator/base/Conv_25/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 86 LeakyRelu        generator/base/LeakyRelu_25        -> generator/base/LeakyRelu_25:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_20/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 87 Pad              generator/base/MirrorPad_26        -> generator/base/MirrorPad_26:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/base/LeakyRelu_25:0 | shapes: [1, 64, 66, 66]
+ 88 Conv             generator/base/Conv_26/Conv2D      -> generator/base/BatchNorm_21/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/base/MirrorPad_26:0, generator/base/Conv_26/Conv2D_weights_fused_bn, generator/base/Conv_26/Conv2D_bias_fused_bn | shapes: [1, 64, 64, 64]
+ 89 LeakyRelu        generator/base/LeakyRelu_26        -> generator/base/LeakyRelu_26:0    {'alpha': 0.20000000298023224}
+        in: generator/base/BatchNorm_21/FusedBatchNormV3:0 | shapes: [1, 64, 64, 64]
+ 90 Pad              generator/base/MirrorPad_27        -> generator/base/MirrorPad_27:0    {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/base/LeakyRelu_26:0 | shapes: [1, 64, 64, 64]
+ 91 Conv             generator/base/Conv_27/Conv2D      -> generator/base/Conv_27/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/base/MirrorPad_27:0, generator/base/Conv_27/weights/read:0 | shapes: [1, 128, 64, 64]
+ 92 Add              generator/base/add_5               -> generator/base/add_5:0           {}
+        in: generator/base/Conv_27/Conv2D:0, generator/base/LeakyRelu_24:0 | shapes: [1, 128, 64, 64]
+ 93 LeakyRelu        generator/base/LeakyRelu_27        -> generator/base/LeakyRelu_27:0    {'alpha': 0.20000000298023224}
+        in: generator/base/add_5:0 | shapes: [1, 128, 64, 64]
+ 94 Shape            Shape__979                         -> Shape__979:0                     {}
+        in: generator/base/LeakyRelu_27:0 | shapes: [4]
+ 95 Gather           Gather__996                        -> generator/main/Shape_1:0         {}
+        in: Shape__979:0, Const__913 | shapes: [4]
+ 96 Cast             generator/main/Shape__408          -> generator/main/Shape__408:0      {'to': 6}
+        in: generator/main/Shape_1:0 | shapes: [4]
+ 97 Slice            generator/main/strided_slice_1     -> generator/main/strided_slice_1:0 {'axes': [0], 'ends': [3], 'starts': [2]}
+        in: generator/main/Shape__408:0 | shapes: [1]
+ 98 Squeeze          generator/main/strided_slice_1__407 -> generator/main/strided_slice_1__407:0 {'axes': [0]}
+        in: generator/main/strided_slice_1:0 | shapes: []
+ 99 Mul              generator/main/mul_1               -> generator/main/mul_1:0           {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice_1__407:0 | shapes: []
+100 Unsqueeze        generator/main/resize/size_Unsqueeze__411 -> generator/main/resize/size_Unsqueeze__411:0 {'axes': [0]}
+        in: generator/main/mul_1:0 | shapes: [1]
+101 Slice            generator/main/strided_slice       -> generator/main/strided_slice:0   {'axes': [0], 'ends': [2], 'starts': [1]}
+        in: generator/main/Shape__408:0 | shapes: [1]
+102 Squeeze          generator/main/strided_slice__409  -> generator/main/strided_slice__409:0 {'axes': [0]}
+        in: generator/main/strided_slice:0 | shapes: []
+103 Mul              generator/main/mul                 -> generator/main/mul:0             {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice__409:0 | shapes: []
+104 Unsqueeze        generator/main/resize/size_Unsqueeze__410 -> generator/main/resize/size_Unsqueeze__410:0 {'axes': [0]}
+        in: generator/main/mul:0 | shapes: [1]
+105 Concat           generator/main/resize/size_Concat__412 -> generator/main/resize/size_Concat__412:0 {'axis': 0}
+        in: generator/main/resize/size_Unsqueeze__410:0, generator/main/resize/size_Unsqueeze__411:0 | shapes: [2]
+106 Cast             Cast__423                          -> Cast__423:0                      {'to': 1}
+        in: generator/main/resize/size_Concat__412:0 | shapes: [2]
+107 Slice            Slice__421                         -> Slice__421:0                     {'axes': [0], 'ends': [3], 'starts': [1]}
+        in: generator/main/Shape_1:0 | shapes: [2]
+108 Cast             Cast__422                          -> Cast__422:0                      {'to': 1}
+        in: Slice__421:0 | shapes: [2]
+109 Div              Div__424                           -> Div__424:0                       {}
+        in: Cast__423:0, Cast__422:0 | shapes: [2]
+110 Concat           Concat__426                        -> Concat__426:0                    {'axis': 0}
+        in: one__498, Div__424:0 | shapes: [4]
+111 Upsample         Upsample__427                      -> Upsample__427:0                  {'mode': 'linear'}
+        in: generator/base/LeakyRelu_27:0, Concat__426:0 | shapes: ['unk__0', 'unk__1', 'unk__2', 'unk__3']
+112 Pad              generator/main/MirrorPad           -> generator/main/MirrorPad:0       {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: Upsample__427:0 | shapes: ['unk__0', 'unk__1', 'unk__4', 'unk__5']
+113 Conv             generator/main/Conv/Conv2D         -> generator/main/BatchNorm/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad:0, generator/main/Conv/Conv2D_weights_fused_bn, generator/main/Conv/Conv2D_bias_fused_bn | shapes: ['unk__0', 128, 'unk__6', 'unk__7']
+114 LeakyRelu        generator/main/LeakyRelu           -> generator/main/LeakyRelu:0       {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm/FusedBatchNormV3:0 | shapes: ['unk__0', 128, 'unk__6', 'unk__7']
+115 Add              generator/main/add                 -> generator/main/add:0             {}
+        in: generator/main/LeakyRelu:0, generator/base/LeakyRelu_6:0 | shapes: ['unk__0', 128, 128, 128]
+116 Pad              generator/main/MirrorPad_1         -> generator/main/MirrorPad_1:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/add:0 | shapes: ['unk__0', 128, 130, 130]
+117 Conv             generator/main/Conv_1/Conv2D       -> generator/main/BatchNorm_1/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_1:0, generator/main/Conv_1/Conv2D_weights_fused_bn, generator/main/Conv_1/Conv2D_bias_fused_bn | shapes: ['unk__0', 128, 128, 128]
+118 LeakyRelu        generator/main/LeakyRelu_1         -> generator/main/LeakyRelu_1:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_1/FusedBatchNormV3:0 | shapes: ['unk__0', 128, 128, 128]
+119 Pad              generator/main/MirrorPad_2         -> generator/main/MirrorPad_2:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/LeakyRelu_1:0 | shapes: ['unk__0', 128, 130, 130]
+120 Conv             generator/main/Conv_2/Conv2D       -> generator/main/BatchNorm_2/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_2:0, generator/main/Conv_2/Conv2D_weights_fused_bn, generator/main/Conv_2/Conv2D_bias_fused_bn | shapes: ['unk__0', 128, 128, 128]
+121 LeakyRelu        generator/main/LeakyRelu_2         -> generator/main/LeakyRelu_2:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_2/FusedBatchNormV3:0 | shapes: ['unk__0', 128, 128, 128]
+122 Shape            Shape__903                         -> Shape__903:0                     {}
+        in: generator/main/LeakyRelu_2:0 | shapes: [4]
+123 Gather           Gather__914                        -> generator/main/Shape_2:0         {}
+        in: Shape__903:0, Const__913 | shapes: [4]
+124 Cast             generator/main/Shape_2__481        -> generator/main/Shape_2__481:0    {'to': 6}
+        in: generator/main/Shape_2:0 | shapes: [4]
+125 Slice            generator/main/strided_slice_3     -> generator/main/strided_slice_3:0 {'axes': [0], 'ends': [3], 'starts': [2]}
+        in: generator/main/Shape_2__481:0 | shapes: [1]
+126 Squeeze          generator/main/strided_slice_3__480 -> generator/main/strided_slice_3__480:0 {'axes': [0]}
+        in: generator/main/strided_slice_3:0 | shapes: []
+127 Mul              generator/main/mul_3               -> generator/main/mul_3:0           {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice_3__480:0 | shapes: []
+128 Unsqueeze        generator/main/resize_1/size_Unsqueeze__484 -> generator/main/resize_1/size_Unsqueeze__484:0 {'axes': [0]}
+        in: generator/main/mul_3:0 | shapes: [1]
+129 Slice            generator/main/strided_slice_2     -> generator/main/strided_slice_2:0 {'axes': [0], 'ends': [2], 'starts': [1]}
+        in: generator/main/Shape_2__481:0 | shapes: [1]
+130 Squeeze          generator/main/strided_slice_2__482 -> generator/main/strided_slice_2__482:0 {'axes': [0]}
+        in: generator/main/strided_slice_2:0 | shapes: []
+131 Mul              generator/main/mul_2               -> generator/main/mul_2:0           {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice_2__482:0 | shapes: []
+132 Unsqueeze        generator/main/resize_1/size_Unsqueeze__483 -> generator/main/resize_1/size_Unsqueeze__483:0 {'axes': [0]}
+        in: generator/main/mul_2:0 | shapes: [1]
+133 Concat           generator/main/resize_1/size_Concat__485 -> generator/main/resize_1/size_Concat__485:0 {'axis': 0}
+        in: generator/main/resize_1/size_Unsqueeze__483:0, generator/main/resize_1/size_Unsqueeze__484:0 | shapes: [2]
+134 Cast             Cast__496                          -> Cast__496:0                      {'to': 1}
+        in: generator/main/resize_1/size_Concat__485:0 | shapes: [2]
+135 Slice            Slice__494                         -> Slice__494:0                     {'axes': [0], 'ends': [3], 'starts': [1]}
+        in: generator/main/Shape_2:0 | shapes: [2]
+136 Cast             Cast__495                          -> Cast__495:0                      {'to': 1}
+        in: Slice__494:0 | shapes: [2]
+137 Div              Div__497                           -> Div__497:0                       {}
+        in: Cast__496:0, Cast__495:0 | shapes: [2]
+138 Concat           Concat__499                        -> Concat__499:0                    {'axis': 0}
+        in: one__498, Div__497:0 | shapes: [4]
+139 Upsample         Upsample__500                      -> Upsample__500:0                  {'mode': 'linear'}
+        in: generator/main/LeakyRelu_2:0, Concat__499:0 | shapes: ['unk__8', 'unk__9', 'unk__10', 'unk__11']
+140 Pad              generator/main/MirrorPad_3         -> generator/main/MirrorPad_3:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: Upsample__500:0 | shapes: ['unk__8', 'unk__9', 'unk__12', 'unk__13']
+141 Conv             generator/main/Conv_3/Conv2D       -> generator/main/BatchNorm_3/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_3:0, generator/main/Conv_3/Conv2D_weights_fused_bn, generator/main/Conv_3/Conv2D_bias_fused_bn | shapes: ['unk__8', 64, 'unk__14', 'unk__15']
+142 LeakyRelu        generator/main/LeakyRelu_3         -> generator/main/LeakyRelu_3:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_3/FusedBatchNormV3:0 | shapes: ['unk__8', 64, 'unk__14', 'unk__15']
+143 Add              generator/main/add_1               -> generator/main/add_1:0           {}
+        in: generator/main/LeakyRelu_3:0, generator/base/LeakyRelu_3:0 | shapes: ['unk__8', 64, 256, 256]
+144 Pad              generator/main/MirrorPad_4         -> generator/main/MirrorPad_4:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/add_1:0 | shapes: ['unk__8', 64, 258, 258]
+145 Conv             generator/main/Conv_4/Conv2D       -> generator/main/BatchNorm_4/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_4:0, generator/main/Conv_4/Conv2D_weights_fused_bn, generator/main/Conv_4/Conv2D_bias_fused_bn | shapes: ['unk__8', 64, 256, 256]
+146 LeakyRelu        generator/main/LeakyRelu_4         -> generator/main/LeakyRelu_4:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_4/FusedBatchNormV3:0 | shapes: ['unk__8', 64, 256, 256]
+147 Pad              generator/main/MirrorPad_5         -> generator/main/MirrorPad_5:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/LeakyRelu_4:0 | shapes: ['unk__8', 64, 258, 258]
+148 Conv             generator/main/Conv_5/Conv2D       -> generator/main/BatchNorm_5/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_5:0, generator/main/Conv_5/Conv2D_weights_fused_bn, generator/main/Conv_5/Conv2D_bias_fused_bn | shapes: ['unk__8', 64, 256, 256]
+149 LeakyRelu        generator/main/LeakyRelu_5         -> generator/main/LeakyRelu_5:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_5/FusedBatchNormV3:0 | shapes: ['unk__8', 64, 256, 256]
+150 Shape            Shape__933                         -> Shape__933:0                     {}
+        in: generator/main/LeakyRelu_5:0 | shapes: [4]
+151 Gather           Gather__926                        -> Shape__563:0                     {}
+        in: Shape__933:0, Const__913 | shapes: [4]
+152 Cast             generator/main/Shape_5__552        -> generator/main/Shape_5__552:0    {'to': 6}
+        in: Shape__563:0 | shapes: [4]
+153 Slice            generator/main/strided_slice_5     -> generator/main/strided_slice_5:0 {'axes': [0], 'ends': [3], 'starts': [2]}
+        in: generator/main/Shape_5__552:0 | shapes: [1]
+154 Squeeze          generator/main/strided_slice_5__553 -> generator/main/strided_slice_5__553:0 {'axes': [0]}
+        in: generator/main/strided_slice_5:0 | shapes: []
+155 Mul              generator/main/mul_5               -> generator/main/mul_5:0           {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice_5__553:0 | shapes: []
+156 Unsqueeze        generator/main/resize_2/size_Unsqueeze__557 -> generator/main/resize_2/size_Unsqueeze__557:0 {'axes': [0]}
+        in: generator/main/mul_5:0 | shapes: [1]
+157 Slice            generator/main/strided_slice_4     -> generator/main/strided_slice_4:0 {'axes': [0], 'ends': [2], 'starts': [1]}
+        in: generator/main/Shape_5__552:0 | shapes: [1]
+158 Squeeze          generator/main/strided_slice_4__555 -> generator/main/strided_slice_4__555:0 {'axes': [0]}
+        in: generator/main/strided_slice_4:0 | shapes: []
+159 Mul              generator/main/mul_4               -> generator/main/mul_4:0           {}
+        in: generator/main/mul_5/x:0, generator/main/strided_slice_4__555:0 | shapes: []
+160 Unsqueeze        generator/main/resize_2/size_Unsqueeze__556 -> generator/main/resize_2/size_Unsqueeze__556:0 {'axes': [0]}
+        in: generator/main/mul_4:0 | shapes: [1]
+161 Concat           generator/main/resize_2/size_Concat__558 -> generator/main/resize_2/size_Concat__558:0 {'axis': 0}
+        in: generator/main/resize_2/size_Unsqueeze__556:0, generator/main/resize_2/size_Unsqueeze__557:0 | shapes: [2]
+162 Cast             Cast__569                          -> Cast__569:0                      {'to': 1}
+        in: generator/main/resize_2/size_Concat__558:0 | shapes: [2]
+163 Slice            Slice__567                         -> Slice__567:0                     {'axes': [0], 'ends': [3], 'starts': [1]}
+        in: Shape__563:0 | shapes: [2]
+164 Cast             Cast__568                          -> Cast__568:0                      {'to': 1}
+        in: Slice__567:0 | shapes: [2]
+165 Div              Div__570                           -> Div__570:0                       {}
+        in: Cast__569:0, Cast__568:0 | shapes: [2]
+166 Concat           Concat__572                        -> Concat__572:0                    {'axis': 0}
+        in: one__498, Div__570:0 | shapes: [4]
+167 Upsample         Upsample__573                      -> Upsample__573:0                  {'mode': 'linear'}
+        in: generator/main/LeakyRelu_5:0, Concat__572:0 | shapes: ['unk__16', 'unk__17', 'unk__18', 'unk__19']
+168 Pad              generator/main/MirrorPad_6         -> generator/main/MirrorPad_6:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: Upsample__573:0 | shapes: ['unk__16', 'unk__17', 'unk__20', 'unk__21']
+169 Conv             generator/main/Conv_6/Conv2D       -> generator/main/BatchNorm_6/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_6:0, generator/main/Conv_6/Conv2D_weights_fused_bn, generator/main/Conv_6/Conv2D_bias_fused_bn | shapes: ['unk__16', 32, 'unk__22', 'unk__23']
+170 LeakyRelu        generator/main/LeakyRelu_6         -> generator/main/LeakyRelu_6:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_6/FusedBatchNormV3:0 | shapes: ['unk__16', 32, 'unk__22', 'unk__23']
+171 Add              generator/main/add_2               -> generator/main/add_2:0           {}
+        in: generator/main/LeakyRelu_6:0, generator/base/LeakyRelu:0 | shapes: ['unk__16', 32, 512, 512]
+172 Pad              generator/main/MirrorPad_7         -> generator/main/MirrorPad_7:0     {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/add_2:0 | shapes: ['unk__16', 32, 514, 514]
+173 Conv             generator/main/Conv_7/Conv2D       -> generator/main/BatchNorm_7/FusedBatchNormV3:0 {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_7:0, generator/main/Conv_7/Conv2D_weights_fused_bn, generator/main/Conv_7/Conv2D_bias_fused_bn | shapes: ['unk__16', 32, 512, 512]
+174 LeakyRelu        generator/main/LeakyRelu_7         -> generator/main/LeakyRelu_7:0     {'alpha': 0.20000000298023224}
+        in: generator/main/BatchNorm_7/FusedBatchNormV3:0 | shapes: ['unk__16', 32, 512, 512]
+175 Pad              generator/main/MirrorPad_8         -> generator/main/MirrorPad_8:0     {'mode': 'reflect', 'pads': [0, 0, 2, 2, 0, 0, 2, 2]}
+        in: generator/main/LeakyRelu_7:0 | shapes: ['unk__16', 32, 516, 516]
+176 Conv             generator/main/Conv_8/Conv2D       -> generator/main/Conv_8/Conv2D:0   {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [5, 5], 'group': 1}
+        in: generator/main/MirrorPad_8:0, generator/main/Conv_8/weights/read:0 | shapes: ['unk__16', 32, 512, 512]
+177 GlobalAveragePool generator/main/moments_1/mean      -> generator/main/moments_1/mean:0  {}
+        in: generator/main/Conv_8/Conv2D:0 | shapes: ['unk__16', 32, 1, 1]
+178 Sub              generator/main/moments_1/SquaredDifference -> generator/main/moments_1/SquaredDifference:0 {}
+        in: generator/main/Conv_8/Conv2D:0, generator/main/moments_1/mean:0 | shapes: ['unk__16', 32, 512, 512]
+179 Mul              generator/main/moments_1/SquaredDifference__617 -> generator/main/moments_1/SquaredDifference__617:0 {}
+        in: generator/main/moments_1/SquaredDifference:0, generator/main/moments_1/SquaredDifference:0 | shapes: ['unk__16', 32, 512, 512]
+180 GlobalAveragePool generator/main/moments_1/variance  -> generator/main/moments_1/variance:0 {}
+        in: generator/main/moments_1/SquaredDifference__617:0 | shapes: ['unk__16', 32, 1, 1]
+181 Add              generator/main/add_3               -> generator/main/add_3:0           {}
+        in: generator/main/moments_1/variance:0, const_fold_opt__1036 | shapes: ['unk__16', 32, 1, 1]
+182 Sqrt             generator/main/Sqrt                -> generator/main/Sqrt:0            {}
+        in: generator/main/add_3:0 | shapes: ['unk__16', 32, 1, 1]
+183 Reshape          Transpose__1003                    -> Transpose__1003:0                {}
+        in: generator/main/Sqrt:0, new_shape__1032 | shapes: ['unk__24', 1, 1, 32]
+184 Transpose        Transpose__947                     -> Transpose__947:0                 {'perm': [0, 2, 3, 1]}
+        in: generator/main/moments_1/SquaredDifference:0 | shapes: ['unk__16', 512, 512, 32]
+185 Div              generator/main/truediv             -> generator/main/truediv:0         {}
+        in: Transpose__947:0, Transpose__1003:0 | shapes: ['unk__25', 512, 512, 32]
+186 Pad              generator/main/MirrorPad_9         -> generator/main/MirrorPad_9:0     {'mode': 'reflect', 'pads': [0, 0, 0, 0, 0, 0, 0, 0]}
+        in: generator/main/Conv_8/Conv2D:0 | shapes: ['unk__16', 32, 512, 512]
+187 Conv             generator/main/Conv_9/Conv2D       -> generator/main/Conv_9/Conv2D:0   {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [1, 1], 'group': 1}
+        in: generator/main/MirrorPad_9:0, generator/main/Conv_9/weights/read:0 | shapes: ['unk__16', 32, 512, 512]
+188 GlobalAveragePool generator/main/moments/mean        -> generator/main/moments/mean:0    {}
+        in: generator/main/Conv_9/Conv2D:0 | shapes: ['unk__16', 32, 1, 1]
+189 Sub              generator/main/moments/SquaredDifference -> generator/main/moments/SquaredDifference:0 {}
+        in: generator/main/Conv_9/Conv2D:0, generator/main/moments/mean:0 | shapes: ['unk__16', 32, 512, 512]
+190 Mul              generator/main/moments/SquaredDifference__632 -> generator/main/moments/SquaredDifference__632:0 {}
+        in: generator/main/moments/SquaredDifference:0, generator/main/moments/SquaredDifference:0 | shapes: ['unk__16', 32, 512, 512]
+191 GlobalAveragePool generator/main/moments/variance    -> generator/main/moments/variance:0 {}
+        in: generator/main/moments/SquaredDifference__632:0 | shapes: ['unk__16', 32, 1, 1]
+192 Add              generator/main/add_4               -> generator/main/add_4:0           {}
+        in: generator/main/moments/variance:0, const_fold_opt__1036 | shapes: ['unk__16', 32, 1, 1]
+193 Sqrt             generator/main/Sqrt_1              -> generator/main/Sqrt_1:0          {}
+        in: generator/main/add_4:0 | shapes: ['unk__16', 32, 1, 1]
+194 Reshape          Transpose__1011                    -> Transpose__1011:0                {}
+        in: generator/main/Sqrt_1:0, new_shape__1032 | shapes: ['unk__26', 1, 1, 32]
+195 Mul              generator/main/mul_6               -> generator/main/mul_6:0           {}
+        in: generator/main/truediv:0, Transpose__1011:0 | shapes: ['unk__27', 512, 512, 32]
+196 Transpose        Transpose__1013                    -> Transpose__1013:0                {'perm': [0, 3, 1, 2]}
+        in: generator/main/mul_6:0 | shapes: ['unk__27', 32, 512, 512]
+197 Add              generator/main/add_5               -> generator/main/add_5:0           {}
+        in: Transpose__1013:0, generator/main/moments/mean:0 | shapes: ['unk__28', 32, 512, 512]
+198 LeakyRelu        generator/main/LeakyRelu_8         -> generator/main/LeakyRelu_8:0     {'alpha': 0.20000000298023224}
+        in: generator/main/add_5:0 | shapes: ['unk__28', 32, 512, 512]
+199 Pad              generator/main/MirrorPad_10        -> generator/main/MirrorPad_10:0    {'mode': 'reflect', 'pads': [0, 0, 1, 1, 0, 0, 1, 1]}
+        in: generator/main/LeakyRelu_8:0 | shapes: ['unk__28', 32, 514, 514]
+200 Conv             generator/main/Conv_10/Conv2D      -> generator/main/Conv_10/Conv2D:0  {'dilations': [1, 1], 'strides': [1, 1], 'kernel_shape': [3, 3], 'group': 1}
+        in: generator/main/MirrorPad_10:0, generator/main/Conv_10/weights/read:0 | shapes: ['unk__28', 3, 512, 512]
+201 Tanh             generator/main/out_layer           -> generator/main/out_layer_raw_output___4:0 {}
+        in: generator/main/Conv_10/Conv2D:0 | shapes: ['unk__28', 3, 512, 512]
+202 Transpose        generator/main/Conv_10/Conv2D__643 -> nchw_src                         {'perm': [0, 2, 3, 1]}
+        in: generator/main/out_layer_raw_output___4:0 | shapes: ['unk__28', 512, 512, 3]
+203 Transpose        nhwc_to_nchw                       -> core_out                         {'perm': [0, 3, 1, 2]}
+        in: nchw_src | shapes: ['unk__28', 3, 512, 512]
+204 Add              post_add                           -> post_add                         {}
+        in: core_out, ONE | shapes: ['unk__28', 3, 512, 512]
+205 Mul              post_mul                           -> output                           {}
+        in: post_add, POST_SCALE | shapes: [1, 3, 512, 512]

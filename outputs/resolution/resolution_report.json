@@ -1,0 +1,29 @@
+{
+  "image": "face1.jpg",
+  "rows": [
+    {
+      "size": 384,
+      "latency_ms": 193.6,
+      "sharpness": 17.55,
+      "macs_ratio": 1.0
+    },
+    {
+      "size": 512,
+      "latency_ms": 358.9,
+      "sharpness": 15.34,
+      "macs_ratio": 1.78
+    },
+    {
+      "size": 640,
+      "latency_ms": 610.1,
+      "sharpness": 13.53,
+      "macs_ratio": 2.78
+    },
+    {
+      "size": 768,
+      "latency_ms": 880.7,
+      "sharpness": 12.37,
+      "macs_ratio": 4.0
+    }
+  ]
+}

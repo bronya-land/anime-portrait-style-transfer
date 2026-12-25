@@ -1,0 +1,639 @@
+{
+  "v1_baseline": {
+    "file": "AnimeCharacter.onnx",
+    "path": "D:\\intelligence_system\\Anime_v3\\models\\AnimeCharacter.onnx",
+    "size_mb": 6.65,
+    "ir_version": 4,
+    "opset": [
+      "ai.onnx:9",
+      "ai.onnx.ml:2"
+    ],
+    "nodes": 206,
+    "initializers": 78,
+    "params_all": 1734100,
+    "params_conv": 1731783,
+    "macs_gmacs": 43.57,
+    "macs_unknown_convs": 0,
+    "op_types": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reshape",
+      "Shape",
+      "Slice",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze",
+      "Upsample"
+    ],
+    "weight_stats": {
+      "conv_kernels": 42,
+      "weight_elements": 1731783,
+      "mean": -0.001723,
+      "std": 0.076245,
+      "abs_max": 2.588944,
+      "zeros_frac": 0.0,
+      "kernels_5x5": 2,
+      "kernels_3x3": 24,
+      "kernels_1x1": 16
+    },
+    "top_layers": [
+      {
+        "name": "generator/main/Conv_8/Conv2D",
+        "kernel": "5x5",
+        "ch": "32->32",
+        "out_hw": "512x512",
+        "macs_g": 6.711,
+        "params": 25600
+      },
+      {
+        "name": "generator/main/Conv_3/Conv2D",
+        "kernel": "3x3",
+        "ch": "128->64",
+        "out_hw": "256x256",
+        "macs_g": 4.832,
+        "params": 73728
+      },
+      {
+        "name": "generator/main/Conv_6/Conv2D",
+        "kernel": "3x3",
+        "ch": "64->32",
+        "out_hw": "512x512",
+        "macs_g": 4.832,
+        "params": 18432
+      },
+      {
+        "name": "generator/base/Conv_3/Conv2D",
+        "kernel": "3x3",
+        "ch": "64->64",
+        "out_hw": "256x256",
+        "macs_g": 2.416,
+        "params": 36864
+      },
+      {
+        "name": "generator/base/Conv_6/Conv2D",
+        "kernel": "3x3",
+        "ch": "128->128",
+        "out_hw": "128x128",
+        "macs_g": 2.416,
+        "params": 147456
+      },
+      {
+        "name": "generator/main/Conv/Conv2D",
+        "kernel": "3x3",
+        "ch": "128->128",
+        "out_hw": "128x128",
+        "macs_g": 2.416,
+        "params": 147456
+      },
+      {
+        "name": "generator/main/Conv_1/Conv2D",
+        "kernel": "3x3",
+        "ch": "128->128",
+        "out_hw": "128x128",
+        "macs_g": 2.416,
+        "params": 147456
+      },
+      {
+        "name": "generator/main/Conv_2/Conv2D",
+        "kernel": "3x3",
+        "ch": "128->128",
+        "out_hw": "128x128",
+        "macs_g": 2.416,
+        "params": 147456
+      },
+      {
+        "name": "generator/main/Conv_4/Conv2D",
+        "kernel": "3x3",
+        "ch": "64->64",
+        "out_hw": "256x256",
+        "macs_g": 2.416,
+        "params": 36864
+      },
+      {
+        "name": "generator/main/Conv_5/Conv2D",
+        "kernel": "3x3",
+        "ch": "64->64",
+        "out_hw": "256x256",
+        "macs_g": 2.416,
+        "params": 36864
+      },
+      {
+        "name": "generator/main/Conv_7/Conv2D",
+        "kernel": "3x3",
+        "ch": "32->32",
+        "out_hw": "512x512",
+        "macs_g": 2.416,
+        "params": 9216
+      },
+      {
+        "name": "generator/base/Conv_2/Conv2D",
+        "kernel": "3x3",
+        "ch": "32->64",
+        "out_hw": "256x256",
+        "macs_g": 1.208,
+        "params": 18432
+      }
+    ]
+  },
+  "raw_dynamic": {
+    "file": "AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "path": "D:\\intelligence_system\\Anime_v3\\models\\AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "size_mb": 6.65,
+    "ir_version": 4,
+    "opset": [
+      "ai.onnx:9",
+      "ai.onnx.ml:2"
+    ],
+    "nodes": 200,
+    "initializers": 74,
+    "params_all": 1734092,
+    "params_conv": 1731777,
+    "macs_gmacs": 0.0,
+    "macs_unknown_convs": 39,
+    "op_types": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reshape",
+      "Shape",
+      "Slice",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze",
+      "Upsample"
+    ],
+    "weight_stats": {
+      "conv_kernels": 40,
+      "weight_elements": 1731777,
+      "mean": -0.001723,
+      "std": 0.076243,
+      "abs_max": 2.588944,
+      "zeros_frac": 0.0,
+      "kernels_5x5": 2,
+      "kernels_3x3": 24,
+      "kernels_1x1": 14
+    },
+    "top_layers": [
+      {
+        "name": "generator/base/Conv/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          3,
+          5,
+          5
+        ]
+      },
+      {
+        "name": "generator/base/Conv_1/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          32,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_2/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          32,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_3/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_4/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_5/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          64,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_6/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_7/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_8/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_9/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_10/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_11/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "portrait_sketch": {
+    "file": "AnimeGANv3_PortraitSketch_25.onnx",
+    "path": "D:\\intelligence_system\\Anime_v3\\models\\AnimeGANv3_PortraitSketch_25.onnx",
+    "size_mb": 4.04,
+    "ir_version": 7,
+    "opset": [
+      "ai.onnx:13",
+      "ai.onnx.ml:2"
+    ],
+    "nodes": 414,
+    "initializers": 52,
+    "params_all": 1043969,
+    "params_conv": 1043905,
+    "macs_gmacs": 0.0,
+    "macs_unknown_convs": 31,
+    "op_types": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reciprocal",
+      "ReduceMean",
+      "ReduceSum",
+      "Reshape",
+      "Resize",
+      "Shape",
+      "Slice",
+      "Softmax",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze"
+    ],
+    "weight_stats": {
+      "conv_kernels": 34,
+      "weight_elements": 1043905,
+      "mean": -0.000553,
+      "std": 0.052977,
+      "abs_max": 1.079578,
+      "zeros_frac": 1e-06,
+      "kernels_5x5": 0,
+      "kernels_3x3": 12,
+      "kernels_1x1": 20
+    },
+    "top_layers": [
+      {
+        "name": "generator/base/Conv/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          3,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "generator/base/Conv_1/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_2/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          32,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_3/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          32,
+          null,
+          null
+        ],
+        "w": [
+          32,
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_4/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          32,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_5/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_6/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_7/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          64,
+          null,
+          null
+        ],
+        "w": [
+          64,
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_8/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          64,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_9/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "generator/base/Conv_10/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "generator/base/Conv_11/Conv2D",
+        "macs_g": null,
+        "out": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "w": [
+          128,
+          128,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

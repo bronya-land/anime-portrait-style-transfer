@@ -1,0 +1,66 @@
+{
+  "n_gen": 12,
+  "n_ref": 13,
+  "rows": [
+    {
+      "model": "AnimeGANv3（INT8 量化）",
+      "algo": "DTGAN 前馈生成器 + INT8 per-channel QDQ，单次前向",
+      "size_mb": 1.82,
+      "speed": "350 ms（CPU）",
+      "forward_passes": 1,
+      "n_gen": 12,
+      "fid": 200.09,
+      "is_mean": 1.0,
+      "is_std": 0.01,
+      "latency_measured_ms": 352.5
+    },
+    {
+      "model": "AnimeGANv3（fp32）",
+      "algo": "同上结构，未量化（量化对照）",
+      "size_mb": 6.65,
+      "speed": "390 ms（CPU）",
+      "forward_passes": 1,
+      "n_gen": 12,
+      "fid": 202.71,
+      "is_mean": 1.0,
+      "is_std": 0.01,
+      "latency_measured_ms": 421.5
+    },
+    {
+      "model": "AnimeGANv2（hayao）",
+      "algo": "更浅编解码 + 倒残差，普通 InstanceNorm，单次前向",
+      "size_mb": 8.25,
+      "speed": "218 ms（CPU）",
+      "forward_passes": 1,
+      "n_gen": 12,
+      "fid": 172.52,
+      "is_mean": 1.0,
+      "is_std": 0.0,
+      "latency_measured_ms": 280.29999999999995
+    },
+    {
+      "model": "AnimeGANv3 PortraitSketch",
+      "algo": "同族小号（1.04M）线稿分支，单次前向",
+      "size_mb": 4.04,
+      "speed": "1230 ms（CPU）",
+      "forward_passes": 1,
+      "n_gen": 12,
+      "fid": 409.83,
+      "is_mean": 1.0,
+      "is_std": 0.01,
+      "latency_measured_ms": 1208.65
+    },
+    {
+      "model": "SD1.5 + IP-Adapter（扩散）",
+      "algo": "潜空间扩散，25 步去噪 + CLIP 图像条件",
+      "size_mb": 2230.0,
+      "speed": "2.9 s（GPU 热跑；冷启动首张 ~2 min）",
+      "forward_passes": 25,
+      "n_gen": 12,
+      "fid": 215.81,
+      "is_mean": 1.0,
+      "is_std": 0.01,
+      "latency_measured_ms": null
+    }
+  ]
+}

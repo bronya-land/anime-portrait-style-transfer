@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv_clean/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local experiment products (not needed by the browser app)
+*.log
+models/torch_ckpt/
+models/Resnet50_Final.onnx
+models/parsing_parsenet.onnx
+docs/papers/*.pdf
+docs/references/*.pdf

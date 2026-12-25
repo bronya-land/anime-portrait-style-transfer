@@ -1,0 +1,128 @@
+{
+  "method": "M4 后处理色彩保真 + 引导滤波细节档位",
+  "eval_images": [
+    "celeba_0000",
+    "celeba_0001",
+    "celeba_0002",
+    "celeba_0003",
+    "celeba_0004",
+    "celeba_0005"
+  ],
+  "photo_baseline": {
+    "tone_delta_e": 12.097,
+    "saturation": 33.01,
+    "sharpness": 16.43
+  },
+  "rows": [
+    {
+      "variant": "基线（不处理）",
+      "tone_delta_e_vs_photo": 12.097,
+      "tone_delta_e_color_subset": 10.661,
+      "delta_e_vs_photo_full": 12.48,
+      "delta_e_vs_baseline": 0.0,
+      "sharpness": 16.43,
+      "saturation": 33.01,
+      "edge_corr_vs_photo": 0.7614,
+      "post_ms": 0.0
+    },
+    {
+      "variant": "C1 Gray-World λ=1.0",
+      "tone_delta_e_vs_photo": 10.337,
+      "tone_delta_e_color_subset": 9.159,
+      "delta_e_vs_photo_full": 10.854,
+      "delta_e_vs_baseline": 8.95,
+      "sharpness": 16.91,
+      "saturation": 22.72,
+      "edge_corr_vs_photo": 0.7617,
+      "post_ms": 11.1
+    },
+    {
+      "variant": "C2 Reinhard λ=0.5",
+      "tone_delta_e_vs_photo": 8.993,
+      "tone_delta_e_color_subset": 8.093,
+      "delta_e_vs_photo_full": 9.481,
+      "delta_e_vs_baseline": 4.598,
+      "sharpness": 18.69,
+      "saturation": 25.52,
+      "edge_corr_vs_photo": 0.7619,
+      "post_ms": 199.8
+    },
+    {
+      "variant": "C2 Reinhard λ=1.0",
+      "tone_delta_e_vs_photo": 7.188,
+      "tone_delta_e_color_subset": 7.023,
+      "delta_e_vs_photo_full": 7.746,
+      "delta_e_vs_baseline": 9.624,
+      "sharpness": 20.49,
+      "saturation": 18.36,
+      "edge_corr_vs_photo": 0.7602,
+      "post_ms": 196.9
+    },
+    {
+      "variant": "C3 直方图匹配 λ=0.5",
+      "tone_delta_e_vs_photo": 8.277,
+      "tone_delta_e_color_subset": 7.842,
+      "delta_e_vs_photo_full": 8.757,
+      "delta_e_vs_baseline": 4.999,
+      "sharpness": 19.41,
+      "saturation": 25.45,
+      "edge_corr_vs_photo": 0.7615,
+      "post_ms": 275.3
+    },
+    {
+      "variant": "C3 直方图匹配 λ=1.0",
+      "tone_delta_e_vs_photo": 5.671,
+      "tone_delta_e_color_subset": 6.518,
+      "delta_e_vs_photo_full": 6.285,
+      "delta_e_vs_baseline": 10.595,
+      "sharpness": 22.67,
+      "saturation": 18.15,
+      "edge_corr_vs_photo": 0.7339,
+      "post_ms": 283.4
+    },
+    {
+      "variant": "C4 色度均值 λ=1.0",
+      "tone_delta_e_vs_photo": 9.983,
+      "tone_delta_e_color_subset": 8.577,
+      "delta_e_vs_photo_full": 10.518,
+      "delta_e_vs_baseline": 8.719,
+      "sharpness": 16.49,
+      "saturation": 21.71,
+      "edge_corr_vs_photo": 0.7609,
+      "post_ms": 140.0
+    },
+    {
+      "variant": "C4 色度均值+方差 λ=1.0",
+      "tone_delta_e_vs_photo": 8.299,
+      "tone_delta_e_color_subset": 7.698,
+      "delta_e_vs_photo_full": 8.793,
+      "delta_e_vs_baseline": 8.575,
+      "sharpness": 16.54,
+      "saturation": 18.54,
+      "edge_corr_vs_photo": 0.7618,
+      "post_ms": 136.7
+    },
+    {
+      "variant": "C4 + 细节 α=1.15",
+      "tone_delta_e_vs_photo": 9.985,
+      "tone_delta_e_color_subset": 8.577,
+      "delta_e_vs_photo_full": 10.54,
+      "delta_e_vs_baseline": 8.726,
+      "sharpness": 17.53,
+      "saturation": 21.72,
+      "edge_corr_vs_photo": 0.765,
+      "post_ms": 168.7
+    },
+    {
+      "variant": "C4 + 细节 α=1.35",
+      "tone_delta_e_vs_photo": 9.988,
+      "tone_delta_e_color_subset": 8.579,
+      "delta_e_vs_photo_full": 10.574,
+      "delta_e_vs_baseline": 8.743,
+      "sharpness": 18.98,
+      "saturation": 21.75,
+      "edge_corr_vs_photo": 0.7692,
+      "post_ms": 169.3
+    }
+  ]
+}

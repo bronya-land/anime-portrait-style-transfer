@@ -1,0 +1,26 @@
+[
+  {
+    "size": 256,
+    "gmacs_known": 12.21,
+    "by_branch": {
+      "generator/base": 12.21
+    },
+    "conv_layers_unresolved": 11
+  },
+  {
+    "size": 384,
+    "gmacs_known": 12.21,
+    "by_branch": {
+      "generator/base": 12.21
+    },
+    "conv_layers_unresolved": 11
+  },
+  {
+    "size": 512,
+    "gmacs_known": 12.21,
+    "by_branch": {
+      "generator/base": 12.21
+    },
+    "conv_layers_unresolved": 11
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "image": "big_1279x1705.jpg",
+  "size": [
+    1279,
+    1705
+  ],
+  "rows": [
+    {
+      "method": "letterbox-512",
+      "ms": 357.6,
+      "tiles": 1,
+      "sharpness": 9.75,
+      "seam_ratio": null,
+      "note": "现状流程：整图缩到 512 再放大回去"
+    },
+    {
+      "method": "tiling-512(ov=64)",
+      "ms": 4427.2,
+      "tiles": 12,
+      "sharpness": 6.81,
+      "seam_ratio": 1.305,
+      "note": "原生分辨率分块 + Hanning 融合，细节不掉"
+    }
+  ],
+  "sharpness_ratio": 0.7
+}

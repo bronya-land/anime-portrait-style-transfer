@@ -1,0 +1,100 @@
+{
+  "graph_equivalence": {
+    "psnr_min": null,
+    "max_pixel_diff": 0,
+    "verdict": "位级等价"
+  },
+  "latency_ms": {
+    "v1_model": 407.9,
+    "v2_model": 427.8,
+    "color_keep": 73.0,
+    "detail_alpha": 27.8
+  },
+  "dE_vs_photo": {
+    "v1_mean": 8.27,
+    "v2_mean": 5.55
+  },
+  "sharpness": {
+    "v1_mean": 17.68,
+    "v2_mean": 19.82
+  },
+  "params": {
+    "v1_notes": "6.65MB / 1,734,100 params / 206 nodes",
+    "v2_notes": "6.65MB / 1,734,100 params / 193 nodes (weights identical)"
+  },
+  "rows": [
+    {
+      "image": "big_1279x1705.jpg",
+      "dE_out_vs_photo_v1": 6.79,
+      "dE_out_vs_photo_v2": 4.52,
+      "sharp_v1": 18.02,
+      "sharp_v2": 19.6,
+      "rgb_mean_v1": [
+        112.2,
+        69.1,
+        30.0
+      ],
+      "rgb_mean_v2": [
+        112.1,
+        68.4,
+        36.9
+      ]
+    },
+    {
+      "image": "eval_sq_0.jpg",
+      "dE_out_vs_photo_v1": 8.31,
+      "dE_out_vs_photo_v2": 5.47,
+      "sharp_v1": 15.35,
+      "sharp_v2": 16.55,
+      "rgb_mean_v1": [
+        108.0,
+        64.3,
+        26.9
+      ],
+      "rgb_mean_v2": [
+        101.4,
+        60.1,
+        31.5
+      ]
+    },
+    {
+      "image": "eval_sq_1.jpg",
+      "dE_out_vs_photo_v1": 11.18,
+      "dE_out_vs_photo_v2": 7.69,
+      "sharp_v1": 19.28,
+      "sharp_v2": 23.47,
+      "rgb_mean_v1": [
+        141.5,
+        128.6,
+        94.2
+      ],
+      "rgb_mean_v2": [
+        143.8,
+        128.6,
+        103.0
+      ]
+    },
+    {
+      "image": "eval_tall_360x640.jpg",
+      "dE_out_vs_photo_v1": 6.81,
+      "dE_out_vs_photo_v2": 4.54,
+      "sharp_v1": 18.05,
+      "sharp_v2": 19.64,
+      "rgb_mean_v1": [
+        112.3,
+        69.1,
+        29.9
+      ],
+      "rgb_mean_v2": [
+        112.2,
+        68.4,
+        36.8
+      ]
+    }
+  ],
+  "config": {
+    "size": 512,
+    "lambda": 0.35,
+    "alpha": 1.15
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "config": {
+    "pristine": "AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "deploy": "AnimeCharacter.onnx",
+    "size": 512,
+    "n_images": 4,
+    "images": [
+      "big_1279x1705.jpg",
+      "eval_tall_360x640.jpg",
+      "eval_wide_640x360.jpg",
+      "tall_383x511.jpg"
+    ]
+  },
+  "scenarios": {
+    "A 恒等自检 (应为 inf)": {
+      "psnr_mean": Infinity,
+      "psnr_min": Infinity,
+      "ssim_mean": 1.0,
+      "mae_mean": 0.0,
+      "maxdiff_max": 0,
+      "all_identical": true,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": Infinity,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "maxdiff": 0
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": Infinity,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "maxdiff": 0
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": Infinity,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "maxdiff": 0
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": Infinity,
+          "ssim": 1.0,
+          "mae": 0.0,
+          "maxdiff": 0
+        }
+      ],
+      "note": "同一函数两次调用，PSNR 必须为 inf；若不为 inf 说明评估脚本有问题"
+    },
+    "B 部署版一致性": {
+      "psnr_mean": 98.58391402343847,
+      "psnr_min": 96.29560291491609,
+      "ssim_mean": 0.9999998842555905,
+      "mae_mean": 9.5367431640625e-06,
+      "maxdiff_max": 1,
+      "all_identical": false,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": 96.29560291491609,
+          "ssim": 0.9999997718341919,
+          "mae": 1.52587890625e-05,
+          "maxdiff": 1
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": 99.3059028715559,
+          "ssim": 0.9999999478483748,
+          "mae": 7.62939453125e-06,
+          "maxdiff": 1
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": 98.63643497524977,
+          "ssim": 0.9999998939373919,
+          "mae": 8.900960286458334e-06,
+          "maxdiff": 1
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": 100.09771533203215,
+          "ssim": 0.9999999234024033,
+          "mae": 6.357828776041667e-06,
+          "maxdiff": 1
+        }
+      ],
+      "note": "证明 ImageNet 逆变换烘焙无损：两条完全不同的预处理路径应得到相同像素"
+    },
+    "C 未修复（归一化不匹配）": {
+      "psnr_mean": 20.029589703491915,
+      "psnr_min": 19.088548464714407,
+      "ssim_mean": 0.7750180646583867,
+      "mae_mean": 19.4466765721639,
+      "maxdiff_max": 228,
+      "all_identical": false,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": 20.756146605942515,
+          "ssim": 0.7530252453032343,
+          "mae": 17.753873189290363,
+          "maxdiff": 228
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": 19.088548464714407,
+          "ssim": 0.813864410423728,
+          "mae": 21.39779790242513,
+          "maxdiff": 221
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": 19.149023456392104,
+          "ssim": 0.8040747648775352,
+          "mae": 21.42779032389323,
+          "maxdiff": 216
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": 21.12464028691864,
+          "ssim": 0.7291078380290498,
+          "mae": 17.207244873046875,
+          "maxdiff": 180
+        }
+      ],
+      "note": "模拟用户最初遇到的情况；PSNR 越低说明归一化不匹配的损害越大"
+    },
+    "D 256 vs 512": {
+      "psnr_mean": 24.1793665345788,
+      "psnr_min": 22.43922848404125,
+      "ssim_mean": 0.867908633705324,
+      "mae_mean": 9.576540311177572,
+      "maxdiff_max": 212,
+      "all_identical": false,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": 24.766570429063414,
+          "ssim": 0.865954448357091,
+          "mae": 7.75247319539388,
+          "maxdiff": 205
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": 25.61001594589203,
+          "ssim": 0.8839991261036971,
+          "mae": 7.065914154052734,
+          "maxdiff": 179
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": 22.43922848404125,
+          "ssim": 0.8648323128544511,
+          "mae": 13.839735666910807,
+          "maxdiff": 212
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": 23.9016512793185,
+          "ssim": 0.8568486475060565,
+          "mae": 9.648038228352865,
+          "maxdiff": 163
+        }
+      ],
+      "note": "量化分辨率档位差异（256 的结果放大到 512）"
+    },
+    "D 768 vs 512": {
+      "psnr_mean": 27.38225805274934,
+      "psnr_min": 26.24252481128842,
+      "ssim_mean": 0.9240611228220466,
+      "mae_mean": 5.654180844624838,
+      "maxdiff_max": 198,
+      "all_identical": false,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": 28.00668280201776,
+          "ssim": 0.9231968200584904,
+          "mae": 5.047522226969401,
+          "maxdiff": 191
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": 28.527571002241192,
+          "ssim": 0.9395568449073206,
+          "mae": 4.208667755126953,
+          "maxdiff": 190
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": 26.752253595449993,
+          "ssim": 0.9250163908948812,
+          "mae": 6.927561442057292,
+          "maxdiff": 198
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": 26.24252481128842,
+          "ssim": 0.908474435427494,
+          "mae": 6.432971954345703,
+          "maxdiff": 183
+        }
+      ],
+      "note": "量化分辨率档位差异（768 的结果缩到 512）"
+    },
+    "E letterbox vs resize": {
+      "psnr_mean": 13.460509377258086,
+      "psnr_min": 11.750548445791459,
+      "ssim_mean": 0.6125917827327161,
+      "mae_mean": 38.78857962290446,
+      "maxdiff_max": 234,
+      "all_identical": false,
+      "rows": [
+        {
+          "image": "big_1279x1705.jpg",
+          "psnr": 14.327722980203824,
+          "ssim": 0.6413644663490685,
+          "mae": 31.569374084472656,
+          "maxdiff": 226
+        },
+        {
+          "image": "eval_tall_360x640.jpg",
+          "psnr": 12.072782740470956,
+          "ssim": 0.5489073591920502,
+          "mae": 48.06165059407552,
+          "maxdiff": 234
+        },
+        {
+          "image": "eval_wide_640x360.jpg",
+          "psnr": 11.750548445791459,
+          "ssim": 0.5685752709311267,
+          "mae": 48.679552714029946,
+          "maxdiff": 220
+        },
+        {
+          "image": "tall_383x511.jpg",
+          "psnr": 15.690983342566106,
+          "ssim": 0.6915200344586191,
+          "mae": 26.843741099039715,
+          "maxdiff": 209
+        }
+      ],
+      "note": "量化缩放策略差异；值越小说明两种预处理越接近"
+    }
+  }
+}

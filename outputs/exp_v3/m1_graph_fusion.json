@@ -1,0 +1,127 @@
+{
+  "method": "M1 图级算子重写（InstanceNorm 融合 + 静态 Resize + 删空 Pad + opset11）",
+  "src": "AnimeCharacter.onnx",
+  "dst": "D:\\intelligence_system\\Anime_v3\\models\\exp\\m1_fused.onnx",
+  "rewrite": {
+    "chains": 2,
+    "removed_manual_norm_nodes": 7,
+    "y_tensor": "generator/main/add_5:0",
+    "noop_pads_removed": 13,
+    "upsample_scales_const": 3,
+    "pad": 26,
+    "slice": 9,
+    "upsample_to_resize": 3,
+    "dead_nodes_pruned": 57,
+    "dead_initializers_pruned": 31,
+    "nodes_after": 132
+  },
+  "stats_src": {
+    "file": "AnimeCharacter.onnx",
+    "path": "D:\\intelligence_system\\Anime_v3\\models\\AnimeCharacter.onnx",
+    "size_mb": 6.65,
+    "ir_version": 4,
+    "opset": [
+      "ai.onnx:9",
+      "ai.onnx.ml:2"
+    ],
+    "nodes": 206,
+    "initializers": 78,
+    "params_all": 1734100,
+    "params_conv": 1731783,
+    "macs_gmacs": 43.57,
+    "macs_unknown_convs": 0,
+    "op_types": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reshape",
+      "Shape",
+      "Slice",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze",
+      "Upsample"
+    ]
+  },
+  "stats_dst": {
+    "file": "m1_fused.onnx",
+    "path": "D:\\intelligence_system\\Anime_v3\\models\\exp\\m1_fused.onnx",
+    "size_mb": 6.64,
+    "ir_version": 4,
+    "opset": [
+      "ai.onnx:11",
+      "ai.onnx.ml:2"
+    ],
+    "nodes": 132,
+    "initializers": 108,
+    "params_all": 1734373,
+    "params_conv": 1731783,
+    "macs_gmacs": 43.57,
+    "macs_unknown_convs": 0,
+    "op_types": [
+      "Add",
+      "Conv",
+      "GlobalAveragePool",
+      "InstanceNormalization",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Resize",
+      "Sqrt",
+      "Sub",
+      "Tanh",
+      "Transpose"
+    ]
+  },
+  "equivalence": {
+    "psnr_db": [
+      88.34,
+      89.09,
+      85.38,
+      88.11,
+      87.36,
+      88.17
+    ],
+    "maxdiff": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "delta_e_vs_baseline": [
+      0.0001,
+      0.0001,
+      0.0002,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "bit_exact": false
+  },
+  "latency_ms": {
+    "baseline/all": 444.6,
+    "baseline/basic": 445.8,
+    "baseline/disable": 490.2,
+    "m1/all": 437.5
+  },
+  "images": [
+    "celeba_0000",
+    "celeba_0001",
+    "celeba_0002",
+    "celeba_0003",
+    "celeba_0004",
+    "celeba_0005"
+  ]
+}

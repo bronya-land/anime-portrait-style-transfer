@@ -1,0 +1,87 @@
+{
+  "pipeline": "StableDiffusionImg2Img + IP-Adapter",
+  "base_model": "gsdf/Counterfeit-V2.5",
+  "base_variant": "fp16",
+  "ip_adapter": "plus-face",
+  "resolution": 512,
+  "records": [
+    {
+      "input": "data\\raw\\faces_input\\celeba_0000.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0000_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 141.23,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    },
+    {
+      "input": "data\\raw\\faces_input\\celeba_0001.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0001_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 67.17,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    },
+    {
+      "input": "data\\raw\\faces_input\\celeba_0002.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0002_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 72.44,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    },
+    {
+      "input": "data\\raw\\faces_input\\celeba_0003.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0003_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 129.03,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    },
+    {
+      "input": "data\\raw\\faces_input\\celeba_0004.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0004_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 157.82,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    },
+    {
+      "input": "data\\raw\\faces_input\\celeba_0005.jpg",
+      "output": "D:\\intelligence_system\\Anime_v3\\outputs\\cmp_diffusion\\celeba_0005_anime_seed1234.png",
+      "seed": 1234,
+      "seconds": 148.82,
+      "peak_vram_gb": 4.05,
+      "use_controlnet": false,
+      "ip_scale": 0.75,
+      "strength": 0.6,
+      "steps": 25,
+      "guidance_scale": 7.0,
+      "prompt": "masterpiece, best quality, 1girl, anime face, detailed eyes, clean lineart, cel shading, vibrant colors"
+    }
+  ]
+}

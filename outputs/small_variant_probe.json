@@ -1,0 +1,62 @@
+[
+  {
+    "file": "AnimeCharacter.onnx",
+    "mb": 6.65,
+    "params": 1734100,
+    "nodes": 206,
+    "opset": [
+      "ai.onnx:9",
+      "ai.onnx.ml:2"
+    ],
+    "input": {
+      "name": "input",
+      "shape": [
+        1,
+        3,
+        512,
+        512
+      ]
+    },
+    "output": {
+      "name": "output",
+      "shape": [
+        1,
+        3,
+        512,
+        512
+      ]
+    },
+    "latency_ms": 374.2,
+    "layout": "NCHW"
+  },
+  {
+    "file": "AnimeGANv3_PortraitSketch_25.onnx",
+    "mb": 4.04,
+    "params": 1043969,
+    "nodes": 414,
+    "opset": [
+      "ai.onnx:13",
+      "ai.onnx.ml:2"
+    ],
+    "input": {
+      "name": "AnimeGANv3_input:0",
+      "shape": [
+        "unk__2239",
+        "unk__2240",
+        "unk__2241",
+        3
+      ]
+    },
+    "output": {
+      "name": "generator/main/out_layer:0",
+      "shape": [
+        "unk__2242",
+        "unk__2243",
+        "unk__2244",
+        3
+      ]
+    },
+    "latency_ms": 1220.7,
+    "layout": "NHWC"
+  }
+]

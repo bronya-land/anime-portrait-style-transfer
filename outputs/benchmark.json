@@ -1,0 +1,55 @@
+{
+  "model": {
+    "file": "AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "size_bytes": 6971598,
+    "size_mb": 6.65,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "input": {
+      "name": "AnimeGANv3_input:0",
+      "shape": [
+        "unk__1037",
+        "unk__1038",
+        "unk__1039",
+        3
+      ]
+    },
+    "output": {
+      "name": "generator/main/out_layer:0",
+      "shape": [
+        "unk__1040",
+        "unk__1041",
+        "unk__1042",
+        3
+      ]
+    },
+    "layout": "NHWC",
+    "dynamic_size": true,
+    "infer_size": 512
+  },
+  "warmup_ms": 359.1,
+  "runs": [],
+  "benchmark": {
+    "256": {
+      "median_ms": 75.8,
+      "mean_ms": 75.3,
+      "min_ms": 72.8
+    },
+    "384": {
+      "median_ms": 194.9,
+      "mean_ms": 208.2,
+      "min_ms": 179.6
+    },
+    "512": {
+      "median_ms": 440.7,
+      "mean_ms": 441.2,
+      "min_ms": 434.4
+    },
+    "768": {
+      "median_ms": 1007.7,
+      "mean_ms": 1009.2,
+      "min_ms": 1005.6
+    }
+  }
+}

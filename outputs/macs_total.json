@@ -1,0 +1,97 @@
+{
+  "size": 512,
+  "base_gmacs": 12.21,
+  "main_gmacs": 29.55,
+  "total_gmacs": 41.76,
+  "total_gflops": 83.5,
+  "main_layer_spec": [
+    {
+      "name": "main/Conv",
+      "in_c": 128,
+      "out_c": 128,
+      "h": 64,
+      "w": 64,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_1",
+      "in_c": 128,
+      "out_c": 128,
+      "h": 128,
+      "w": 128,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_2",
+      "in_c": 128,
+      "out_c": 128,
+      "h": 128,
+      "w": 128,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_3",
+      "in_c": 128,
+      "out_c": 64,
+      "h": 256,
+      "w": 256,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_4",
+      "in_c": 64,
+      "out_c": 64,
+      "h": 256,
+      "w": 256,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_5",
+      "in_c": 64,
+      "out_c": 64,
+      "h": 256,
+      "w": 256,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_6",
+      "in_c": 64,
+      "out_c": 32,
+      "h": 512,
+      "w": 512,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_7",
+      "in_c": 32,
+      "out_c": 32,
+      "h": 512,
+      "w": 512,
+      "k": 3
+    },
+    {
+      "name": "main/Conv_8",
+      "in_c": 32,
+      "out_c": 32,
+      "h": 512,
+      "w": 512,
+      "k": 5
+    },
+    {
+      "name": "main/Conv_9",
+      "in_c": 32,
+      "out_c": 32,
+      "h": 512,
+      "w": 512,
+      "k": 1
+    },
+    {
+      "name": "main/Conv_10",
+      "in_c": 32,
+      "out_c": 3,
+      "h": 512,
+      "w": 512,
+      "k": 3
+    }
+  ]
+}

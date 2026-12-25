@@ -1,0 +1,77 @@
+{
+  "spec": {
+    "file": "AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "size_bytes": 6971598,
+    "size_mb": 6.65,
+    "ir_version": 4,
+    "opset": [
+      "ai.onnx:9",
+      "ai.onnx.ml:2"
+    ],
+    "producer": "tf2onnx 1.10.1 a37f29",
+    "inputs": [
+      {
+        "name": "AnimeGANv3_input:0",
+        "dtype": 1,
+        "shape": [
+          "unk__1037",
+          "unk__1038",
+          "unk__1039",
+          3
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "generator/main/out_layer:0",
+        "dtype": 1,
+        "shape": [
+          "unk__1040",
+          "unk__1041",
+          "unk__1042",
+          3
+        ]
+      }
+    ],
+    "node_count": 200,
+    "initializer_count": 74,
+    "op_types": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Conv",
+      "Div",
+      "Gather",
+      "GlobalAveragePool",
+      "LeakyRelu",
+      "Mul",
+      "Pad",
+      "Reshape",
+      "Shape",
+      "Slice",
+      "Sqrt",
+      "Squeeze",
+      "Sub",
+      "Tanh",
+      "Transpose",
+      "Unsqueeze",
+      "Upsample"
+    ],
+    "checker": "ok",
+    "layout": "NHWC"
+  },
+  "input_size": 512,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "runs": [
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0000.jpg",
+      "seconds": 0.3421
+    },
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0001.jpg",
+      "seconds": 0.439
+    }
+  ]
+}

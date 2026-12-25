@@ -1,0 +1,169 @@
+{
+  "eval_images": [
+    "celeba_0000",
+    "celeba_0001",
+    "celeba_0002",
+    "celeba_0003",
+    "celeba_0004",
+    "celeba_0005"
+  ],
+  "baseline_ms": 435.6,
+  "metric_note": "PSNR/SSIM 是相对 baseline 输出的保真度；色调 ΔE 是相对原照片的色差",
+  "rows": [
+    {
+      "variant": "baseline（现状）",
+      "file": "AnimeCharacter.onnx",
+      "size_mb": 6.65,
+      "macs_gmacs": 43.57,
+      "nodes": 206,
+      "median_ms": 435.6,
+      "p95_ms": 448.9,
+      "speedup_vs_baseline": 1.0,
+      "size_ratio": 1.0,
+      "psnr_vs_baseline": Infinity,
+      "ssim_vs_baseline": 1.0,
+      "tone_delta_e_vs_photo": 12.097,
+      "sharpness": 16.43,
+      "saturation": 33.01,
+      "per_image_psnr": [
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ]
+    },
+    {
+      "variant": "M1 图融合",
+      "file": "m1_fused.onnx",
+      "size_mb": 6.64,
+      "macs_gmacs": 43.57,
+      "nodes": 132,
+      "median_ms": 427.9,
+      "p95_ms": 433.5,
+      "speedup_vs_baseline": 1.02,
+      "size_ratio": 1.0,
+      "psnr_vs_baseline": 87.74,
+      "ssim_vs_baseline": 1.0,
+      "tone_delta_e_vs_photo": 12.097,
+      "sharpness": 16.43,
+      "saturation": 33.01,
+      "per_image_psnr": [
+        88.34,
+        89.09,
+        85.38,
+        88.11,
+        87.36,
+        88.17
+      ]
+    },
+    {
+      "variant": "M2 低秩 top3 r=0.75",
+      "file": "m2_d_hotspot_top3_r_0_75.onnx",
+      "size_mb": 6.55,
+      "macs_gmacs": 40.08,
+      "nodes": 135,
+      "median_ms": 412.4,
+      "p95_ms": 422.7,
+      "speedup_vs_baseline": 1.06,
+      "size_ratio": 0.98,
+      "psnr_vs_baseline": 33.11,
+      "ssim_vs_baseline": 0.9831,
+      "tone_delta_e_vs_photo": 11.075,
+      "sharpness": 16.87,
+      "saturation": 31.09,
+      "per_image_psnr": [
+        33.74,
+        30.75,
+        35.1,
+        31.68,
+        34.45,
+        32.92
+      ]
+    },
+    {
+      "variant": "M3 INT8(per-ch,保护首尾)",
+      "file": "m3_f5_qdq_protect.onnx",
+      "size_mb": 1.82,
+      "macs_gmacs": 43.57,
+      "nodes": 344,
+      "median_ms": 361.4,
+      "p95_ms": 366.8,
+      "speedup_vs_baseline": 1.21,
+      "size_ratio": 0.27,
+      "psnr_vs_baseline": 33.84,
+      "ssim_vs_baseline": 0.9453,
+      "tone_delta_e_vs_photo": 12.41,
+      "sharpness": 18.9,
+      "saturation": 33.86,
+      "per_image_psnr": [
+        37.06,
+        31.16,
+        34.68,
+        33.02,
+        33.19,
+        33.96
+      ]
+    },
+    {
+      "variant": "M4 后处理(C3 直方图 λ=0.5)",
+      "file": "-",
+      "size_mb": 6.65,
+      "macs_gmacs": 43.57,
+      "nodes": 206,
+      "median_ms": 435.6,
+      "p95_ms": null,
+      "speedup_vs_baseline": 1.0,
+      "size_ratio": 1.0,
+      "psnr_vs_baseline": 25.46,
+      "ssim_vs_baseline": 0.9527,
+      "tone_delta_e_vs_photo": 8.277,
+      "sharpness": 19.41,
+      "saturation": 25.45,
+      "post_ms": 137.5,
+      "per_image_psnr": [
+        28.59,
+        20.34,
+        29.55,
+        28.43,
+        22.85,
+        23.02
+      ]
+    },
+    {
+      "variant": "组合：M3 模型 + M4 色彩",
+      "file": "m3_f5_qdq_protect.onnx",
+      "size_mb": 1.82,
+      "macs_gmacs": 43.57,
+      "nodes": 344,
+      "median_ms": 360.9,
+      "p95_ms": 369.1,
+      "speedup_vs_baseline": 1.21,
+      "size_ratio": 0.27,
+      "psnr_vs_baseline": 25.12,
+      "ssim_vs_baseline": 0.8777,
+      "tone_delta_e_vs_photo": 8.49,
+      "sharpness": 23.79,
+      "saturation": 25.89,
+      "post_ms": 137.5,
+      "per_image_psnr": [
+        28.32,
+        20.56,
+        28.53,
+        27.81,
+        22.75,
+        22.77
+      ]
+    }
+  ],
+  "m5_flip_tta": {
+    "flip_asymmetry_mean_abs": 5.836,
+    "flip_asymmetry_frac_of_255": 0.02289,
+    "tta_delta_e_vs_baseline": 1.4124,
+    "tta_psnr_vs_baseline": 34.11,
+    "sharpness_baseline": 16.43,
+    "sharpness_tta": 15.43,
+    "extra_cost": "2× 前向（+436 ms/张）"
+  }
+}

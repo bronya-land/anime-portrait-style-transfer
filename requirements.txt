@@ -1,0 +1,16 @@
+# 可选依赖：仅 scripts/ 下的模型导出、量化、评估等研究脚本使用。
+# 主系统（python scripts/41_start_system.py）只使用 Python 标准库和浏览器，无需安装本文件。
+#
+# 原实验环境：Python 3.9.10 / torch 2.1.0+cu121 / torchvision 0.16.0+cu121 /
+# onnx 1.19.1 / onnxruntime 1.19.2。
+# PyTorch 请按 https://pytorch.org/get-started/locally/ 选择适合本机 CUDA/CPU 的安装方式。
+numpy
+onnx
+onnxruntime
+opencv-python
+Pillow
+scipy
+scikit-image
+torch
+torchvision
+safetensors

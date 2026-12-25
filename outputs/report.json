@@ -1,0 +1,67 @@
+{
+  "model": {
+    "file": "AnimeGANv3_large_Ghibli_c1_e299.onnx",
+    "size_bytes": 6971598,
+    "size_mb": 6.65,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "input": {
+      "name": "AnimeGANv3_input:0",
+      "shape": [
+        "unk__1037",
+        "unk__1038",
+        "unk__1039",
+        3
+      ]
+    },
+    "output": {
+      "name": "generator/main/out_layer:0",
+      "shape": [
+        "unk__1040",
+        "unk__1041",
+        "unk__1042",
+        3
+      ]
+    },
+    "layout": "NHWC",
+    "dynamic_size": true,
+    "infer_size": 512
+  },
+  "warmup_ms": 353.5,
+  "runs": [
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0000.jpg",
+      "seconds": 0.3402,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0001.jpg",
+      "seconds": 0.3413,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0002.jpg",
+      "seconds": 0.3495,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "input": "D:\\intelligence_system\\data\\raw\\faces_run\\celeba_0003.jpg",
+      "seconds": 0.353,
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "avg_ms": 346.0
+}
